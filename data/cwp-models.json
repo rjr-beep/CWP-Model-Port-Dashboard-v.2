@@ -1,0 +1,2444 @@
+{
+ "version": "2026-06-11-1",
+ "models": [
+  {
+   "name": "60EQ 40FI Taxable - MF",
+   "benchmark": "60% Equity / 40% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 15.0,
+     "bandPct": 3.0
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 25.0,
+     "bandPct": 1.25
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs ActiveBeta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    }
+   ]
+  },
+  {
+   "name": "60EQ 40FI Taxable - Alts",
+   "benchmark": "60% Equity / 40% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 17.0,
+     "bandPct": 3.4
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 9.0,
+     "bandPct": 1.8
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 28.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    }
+   ]
+  },
+  {
+   "name": "60EQ 40FI Tax Exempt - MF",
+   "benchmark": "60% Equity / 40% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 11.0,
+     "bandPct": 2.2
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 11.0,
+     "bandPct": 2.2
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 11.0,
+     "bandPct": 2.2
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 25.0,
+     "bandPct": 1.25
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    }
+   ]
+  },
+  {
+   "name": "60EQ 40FI Tax Exempt - Alts",
+   "benchmark": "60% Equity / 40% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 27.0,
+     "bandPct": 1.35
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    }
+   ]
+  },
+  {
+   "name": "75EQ 25FI Taxable - MF",
+   "benchmark": "75% Equity / 25% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 10.0,
+     "bandPct": 2.0
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 46.0,
+     "bandPct": 2.3
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 2.5,
+     "bandPct": 0.5
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 2.5,
+     "bandPct": 0.5
+    }
+   ]
+  },
+  {
+   "name": "75EQ 25FI Taxable - Alts",
+   "benchmark": "75% Equity / 25% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 11.0,
+     "bandPct": 2.2
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 49.0,
+     "bandPct": 2.45
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    }
+   ]
+  },
+  {
+   "name": "75EQ 25FI Tax Exempt - MF",
+   "benchmark": "75% Equity / 25% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 3.5,
+     "bandPct": 0.7
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 3.5,
+     "bandPct": 0.7
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 46.0,
+     "bandPct": 2.3
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 2.5,
+     "bandPct": 0.5
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 2.5,
+     "bandPct": 0.5
+    }
+   ]
+  },
+  {
+   "name": "75EQ 25FI Tax Exempt - Alts",
+   "benchmark": "75% Equity / 25% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 50.0,
+     "bandPct": 2.5
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    }
+   ]
+  },
+  {
+   "name": "85EQ 15FI Taxable - MF",
+   "benchmark": "85% Equity / 15% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 2.0,
+     "bandPct": 0.4
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 2.0,
+     "bandPct": 0.4
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 41.0,
+     "bandPct": 2.05
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    }
+   ]
+  },
+  {
+   "name": "85EQ 15FI Taxable - Alts",
+   "benchmark": "85% Equity / 15% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 44.0,
+     "bandPct": 2.2
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    }
+   ]
+  },
+  {
+   "name": "85EQ 15FI Tax Exempt - MF",
+   "benchmark": "85% Equity / 15% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 3.5,
+     "bandPct": 0.7
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 3.5,
+     "bandPct": 0.7
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 2.0,
+     "bandPct": 0.4
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 2.5,
+     "bandPct": 0.5
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 2.5,
+     "bandPct": 0.5
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 41.0,
+     "bandPct": 2.05
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    }
+   ]
+  },
+  {
+   "name": "85EQ 15FI Tax Exempt - Alts",
+   "benchmark": "85% Equity / 15% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 2.0,
+     "bandPct": 0.4
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 43.0,
+     "bandPct": 2.15
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 7.0,
+     "bandPct": 1.4
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 5.0,
+     "bandPct": 1.0
+    }
+   ]
+  },
+  {
+   "name": "90EQ 10FI Taxable",
+   "benchmark": "90% Equity / 10% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "MACMX",
+     "name": "BlackRock CA Municipal Opportunities Fund",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 3.0,
+     "bandPct": 0.6
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 32.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    }
+   ]
+  },
+  {
+   "name": "90EQ 10FI Tax Exempt",
+   "benchmark": "90% Equity / 10% Fixed Income",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DSCO",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 9.0,
+     "bandPct": 1.8
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 32.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 12.0,
+     "bandPct": 2.4
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 4.0,
+     "bandPct": 0.8
+    }
+   ]
+  },
+  {
+   "name": "100EQ",
+   "benchmark": "100% Equity",
+   "holdings": [
+    {
+     "ticker": "CASH",
+     "name": "Cash",
+     "assetClass": "Cash",
+     "subClass": "Cash",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SNSXX",
+     "name": "Schwab US Treasury Money Investor",
+     "assetClass": "Cash",
+     "subClass": "Money Market",
+     "geography": "US",
+     "targetPct": 0.5,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "GCAL",
+     "name": "Goldman Sachs California Muni ETF",
+     "assetClass": "Fixed Income",
+     "subClass": "Tax Exempt",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "DBLIX",
+     "name": "DoubleLine Securitized Credit I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "PIMIX",
+     "name": "PIMCO Income Instl",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "JSOSX",
+     "name": "JPMorgan Strategic Income Opports I",
+     "assetClass": "Fixed Income",
+     "subClass": "Taxable",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SAMHX",
+     "name": "Virtus Seix High Yield I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "SAMBX",
+     "name": "Virtus Seix Floating Rate High Inc I",
+     "assetClass": "Alternatives",
+     "subClass": "Alternative Credit",
+     "geography": "US",
+     "targetPct": 0.0,
+     "bandPct": 0.0
+    },
+    {
+     "ticker": "VOO",
+     "name": "Vanguard S&P 500 ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 41.0,
+     "bandPct": 2.05
+    },
+    {
+     "ticker": "DHLX",
+     "name": "Diamond Hill Large Cap Concentrated ETF",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 10.0,
+     "bandPct": 2.0
+    },
+    {
+     "ticker": "TLG",
+     "name": "Touchstone Large Company Growth Instl",
+     "assetClass": "Equity",
+     "subClass": "U.S. Large Cap",
+     "geography": "US",
+     "targetPct": 10.0,
+     "bandPct": 2.0
+    },
+    {
+     "ticker": "VKSIX",
+     "name": "Virtus KAR Small Mid Cap Core I",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 1.0,
+     "bandPct": 0.2
+    },
+    {
+     "ticker": "WIGRX",
+     "name": "Wasatch Core Growth Institutional",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 2.0,
+     "bandPct": 0.4
+    },
+    {
+     "ticker": "GSSC",
+     "name": "Goldman Sachs Active Beta U.S. Small Cap",
+     "assetClass": "Equity",
+     "subClass": "U.S. Mid and Small Cap",
+     "geography": "US",
+     "targetPct": 9.0,
+     "bandPct": 1.8
+    },
+    {
+     "ticker": "BINSX",
+     "name": "Baillie Gifford International Alpha I",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 8.0,
+     "bandPct": 1.6
+    },
+    {
+     "ticker": "DFAI",
+     "name": "Dimensional Intl Core Equity Mkt ETF",
+     "assetClass": "Equity",
+     "subClass": "International Developed",
+     "geography": "Intl Developed",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "APHYX",
+     "name": "Artisan Developing World Institutional",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    },
+    {
+     "ticker": "DFEM",
+     "name": "Dimensional Emerging Markets Core Equity ETF",
+     "assetClass": "Equity",
+     "subClass": "Emerging Markets",
+     "geography": "Emerging",
+     "targetPct": 6.0,
+     "bandPct": 1.2
+    }
+   ]
+  }
+ ]
+}

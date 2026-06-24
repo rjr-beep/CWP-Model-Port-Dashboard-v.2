@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CWP Model Portfolio Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+:root { color-scheme: light;
+  --bg:#f7f8fa; --card:#ffffff; --border:#e3e6ea; --text:#1a2233; --muted:#6b7585;
+  --accent:#1f4e79; --accent-lt:#eaf1f8;
+  --green:#1e7e44; --green-bg:#e7f5ec; --yellow:#9a6b00; --yellow-bg:#fdf3d7; --red:#b3261e; --red-bg:#fdecea;
+  --info:#4a6fa5; --info-bg:#edf2fa;
+}
+* { box-sizing:border-box; margin:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+header { background:var(--card); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; position:sticky; top:0; z-index:10; }
+header h1 { font-size:16px; font-weight:700; color:var(--accent); }
+header .sub { font-size:12px; color:var(--muted); }
+.spacer { flex:1; }
+main { padding:18px 20px 40px; max-width:1200px; margin:0 auto; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+.card h2 { font-size:14px; font-weight:700; margin-bottom:10px; }
+.row { display:flex; gap:16px; flex-wrap:wrap; }
+.row > .card { flex:1; min-width:300px; }
+button { font:inherit; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:7px; padding:6px 12px; cursor:pointer; }
+button:hover { background:var(--accent-lt); }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button.primary:hover { opacity:.92; }
+button.danger { color:var(--red); }
+button.sm { padding:3px 8px; font-size:12px; }
+select, input { font:inherit; border:1px solid var(--border); border-radius:6px; padding:5px 8px; background:#fff; color:var(--text); }
+input[type=number] { width:78px; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:7px 8px; border-bottom:1px solid var(--border); cursor:pointer; user-select:none; white-space:nowrap; }
+td { padding:7px 8px; border-bottom:1px solid var(--border); }
+tr:last-child td { border-bottom:none; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+th.num { text-align:right; }
+.badge { display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:3px 11px; font-size:12px; font-weight:600; }
+.badge .dot { width:8px; height:8px; border-radius:50%; }
+.q-green { background:var(--green-bg); color:var(--green); } .q-green .dot { background:var(--green); }
+.q-yellow { background:var(--yellow-bg); color:var(--yellow); } .q-yellow .dot { background:var(--yellow); }
+.q-red { background:var(--red-bg); color:var(--red); } .q-red .dot { background:var(--red); }
+.flag { border-left:3px solid; border-radius:6px; padding:8px 12px; margin-bottom:8px; font-size:13px; }
+.flag .lvl { font-size:10px; font-weight:700; letter-spacing:.05em; }
+.flag.HIGH { border-color:var(--red); background:var(--red-bg); } .flag.HIGH .lvl { color:var(--red); }
+.flag.WARNING { border-color:var(--yellow); background:var(--yellow-bg); } .flag.WARNING .lvl { color:var(--yellow); }
+.flag.INFO { border-color:var(--info); background:var(--info-bg); } .flag.INFO .lvl { color:var(--info); }
+.flag .res { color:var(--muted); font-size:12px; margin-top:2px; }
+.tabs { display:flex; gap:4px; margin-bottom:14px; border-bottom:1px solid var(--border); }
+.tabs button { border:none; border-bottom:2px solid transparent; border-radius:0; background:none; padding:8px 14px; color:var(--muted); font-weight:600; }
+.tabs button.active { color:var(--accent); border-bottom-color:var(--accent); }
+.tabs button:hover { background:none; color:var(--accent); }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+.kpi .v { font-size:22px; font-weight:700; }
+.kpi .l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.chartbox { position:relative; height:260px; }
+.empty { text-align:center; padding:50px 20px; color:var(--muted); }
+.empty h3 { color:var(--text); margin-bottom:8px; }
+.drift-pos { color:var(--red); font-weight:600; }
+.drift-ok { color:var(--green); }
+.muted { color:var(--muted); }
+.modelcard { cursor:pointer; transition:border-color .15s; }
+.modelcard:hover { border-color:var(--accent); }
+.notice { background:var(--info-bg); border:1px solid #cdd9ec; border-radius:8px; padding:9px 13px; font-size:12.5px; color:#33486b; margin-bottom:14px; }
+.toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.err { color:var(--red); font-size:12px; }
+dialog { border:1px solid var(--border); border-radius:12px; padding:20px; max-width:760px; width:92%; }
+dialog::backdrop { background:rgba(20,30,50,.35); }
+.field { display:flex; flex-direction:column; gap:4px; }
+.field label { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.hrow { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px; }
+.star { color:#c9a227; letter-spacing:1px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CWP Model Portfolio Dashboard</h1>
+    <div class="sub">Curated Wealth Partners &middot; CIO Office</div>
+  </div>
+  <div class="spacer"></div>
+  <span id="hdrBadge"></span>
+  <button id="btnExport" class="sm">Export JSON</button>
+  <button id="btnImport" class="sm">Import JSON</button>
+  <input type="file" id="fileImport" accept=".json" style="display:none">
+  <button id="btnNew" class="primary">+ New Model</button>
+</header>
+<main>
+  <div id="msNotice" class="notice">Performance, What-If Lab and frontier analysis currently run on <strong>editable capital market assumptions</strong> (Assumptions tab) &mdash; not fund-level history. To unlock historical returns, realized risk stats and fund-swap analysis: enable the Morningstar connector for this session, or drop a <code>returns.csv</code> into the project folder and ask Claude to refresh analytics.</div>
+  <div class="tabs" id="mainTabs"></div>
+  <div id="view"></div>
+</main>
+
+<dialog id="dlgModel">
+  <h2 style="margin-bottom:14px" id="dlgTitle">New Model</h2>
+  <div class="hrow">
+    <div class="field"><label>Model Name</label><input id="mName" style="width:240px" placeholder="e.g. Growth 80/20"></div>
+    <div class="field"><label>Benchmark</label><input id="mBench" style="width:200px" placeholder="e.g. 80% S&P 500 / 20% Agg"></div>
+  </div>
+  <h2 style="font-size:13px;margin-bottom:6px">Holdings</h2>
+  <div style="max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:8px">
+  <table id="hTable">
+    <thead><tr><th>Ticker</th><th>Name</th><th>Asset Class</th><th>Sub-Class</th><th>Geo</th><th class="num">Target %</th><th class="num">Band &plusmn;%</th><th class="num">Current %</th><th></th></tr></thead>
+    <tbody id="hBody"></tbody>
+  </table>
+  </div>
+  <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+    <button id="btnAddH" class="sm">+ Add holding</button>
+    <span id="sumLbl" class="muted" style="font-size:12px"></span>
+  </div>
+  <div id="dlgErr" class="err" style="margin-top:8px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+    <button id="btnDelModel" class="danger" style="margin-right:auto">Delete model</button>
+    <button id="btnCancel">Cancel</button>
+    <button id="btnSave" class="primary">Save</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const LS_KEY = "cwp_models_v1";
+const ASSET_CLASSES = ["Equity","Fixed Income","Alternatives","Real Assets","Cash"];
+const GEOS = ["US","Intl Developed","Emerging","Global"];
+const PALETTE = ["#1f4e79","#5b8bb5","#c9a227","#1e7e44","#8a5fa0","#b3261e","#5f7470","#d97e3a","#3aa6a6","#777"];
+
+/* ---------- Capital market assumptions (sleeve-level, editable) ---------- */
+const SLEEVES = ["Cash","Muni FI","Taxable FI","Alt Credit","US Large","US SMID","Intl Dev","EM"];
+const DEFAULT_ASSUM = {
+  rf: 3.0,
+  mu:  { "Cash":3.0, "Muni FI":3.5, "Taxable FI":5.0, "Alt Credit":6.0, "US Large":6.5, "US SMID":7.0, "Intl Dev":7.0, "EM":7.5 },
+  vol: { "Cash":0.5, "Muni FI":6.0, "Taxable FI":5.0, "Alt Credit":8.0, "US Large":16.0, "US SMID":20.0, "Intl Dev":17.0, "EM":22.0 },
+  corr: [
+    /*            Cash  Muni  TaxFI AltCr USL   SMID  IntlD EM  */
+    /*Cash*/    [ 1.00, 0.05, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00],
+    /*Muni*/    [ 0.05, 1.00, 0.60, 0.30, 0.20, 0.20, 0.20, 0.15],
+    /*TaxFI*/   [ 0.05, 0.60, 1.00, 0.50, 0.30, 0.30, 0.30, 0.30],
+    /*AltCr*/   [ 0.00, 0.30, 0.50, 1.00, 0.70, 0.70, 0.65, 0.60],
+    /*USL*/     [ 0.00, 0.20, 0.30, 0.70, 1.00, 0.85, 0.80, 0.70],
+    /*SMID*/    [ 0.00, 0.20, 0.30, 0.70, 0.85, 1.00, 0.70, 0.65],
+    /*IntlD*/   [ 0.00, 0.20, 0.30, 0.65, 0.80, 0.70, 1.00, 0.75],
+    /*EM*/      [ 0.00, 0.15, 0.30, 0.60, 0.70, 0.65, 0.75, 1.00]
+  ]
+};
+function sleeveOf(h){
+  const ac = (h.assetClass||"").toLowerCase(), sc = (h.subClass||"").toLowerCase();
+  if (ac==="cash") return "Cash";
+  if (ac==="alternatives") return "Alt Credit";
+  if (ac==="fixed income") return sc.includes("exempt") ? "Muni FI" : "Taxable FI";
+  if (ac==="equity") {
+    if (sc.includes("large")) return "US Large";
+    if (sc.includes("mid") || sc.includes("small")) return "US SMID";
+    if (sc.includes("international")) return "Intl Dev";
+    if (sc.includes("emerging")) return "EM";
+    return "US Large";
+  }
+  return "Taxable FI";
+}
+function sleeveWeights(m){
+  const w = {}; SLEEVES.forEach(s=>w[s]=0);
+  m.holdings.forEach(h=>{ w[sleeveOf(h)] += (+h.targetPct||0); });
+  return w;
+}
+function getAssum(){
+  if (!state.assumptions) { state.assumptions = JSON.parse(JSON.stringify(DEFAULT_ASSUM)); save(); }
+  return state.assumptions;
+}
+function covMatrix(a){
+  return SLEEVES.map((si,i)=>SLEEVES.map((sj,j)=> a.corr[i][j] * (a.vol[si]/100) * (a.vol[sj]/100)));
+}
+/* portfolio stats from sleeve weight vector (percent units) */
+function portStats(wPct, a){
+  const w = SLEEVES.map(s=>(wPct[s]||0)/100);
+  const mu = SLEEVES.reduce((acc,s,i)=>acc + w[i]*(a.mu[s]/100), 0);
+  const cov = covMatrix(a);
+  let v = 0;
+  for (let i=0;i<w.length;i++) for (let j=0;j<w.length;j++) v += w[i]*w[j]*cov[i][j];
+  const vol = Math.sqrt(Math.max(v,0));
+  const geo = mu - vol*vol/2;
+  const sharpe = vol>0 ? (mu - a.rf/100)/vol : 0;
+  return { mu, vol, geo, sharpe };
+}
+/* efficient frontier: random Dirichlet cloud + max-Sharpe / min-vol search over active sleeves */
+function sampleFrontier(activeSleeves, a, n=2500){
+  const pts = [];
+  for (let k=0;k<n;k++){
+    const e = activeSleeves.map(()=>-Math.log(Math.random()));
+    const sum = e.reduce((x,y)=>x+y,0);
+    const wPct = {};
+    activeSleeves.forEach((s,i)=>wPct[s]=e[i]/sum*100);
+    const st = portStats(wPct, a);
+    pts.push({ w:wPct, mu:st.mu, vol:st.vol, sharpe:st.sharpe });
+  }
+  return pts;
+}
+function bestOf(pts, key){ return pts.reduce((b,p)=> (key(p)>key(b)?p:b), pts[0]); }
+
+
+const SEED = {"version":"2026-06-11-1","models":[{"name":"60EQ 40FI Taxable - MF","benchmark":"60% Equity / 40% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":15.0,"bandPct":3.0},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":8.0,"bandPct":1.6},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":25.0,"bandPct":1.25},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs ActiveBeta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":6.0,"bandPct":1.2},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":4.0,"bandPct":0.8},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6}]},{"name":"60EQ 40FI Taxable - Alts","benchmark":"60% Equity / 40% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":17.0,"bandPct":3.4},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":9.0,"bandPct":1.8},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":28.0,"bandPct":1.4},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":7.0,"bandPct":1.4},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":4.0,"bandPct":0.8},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6}]},{"name":"60EQ 40FI Tax Exempt - MF","benchmark":"60% Equity / 40% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":11.0,"bandPct":2.2},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":11.0,"bandPct":2.2},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":11.0,"bandPct":2.2},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":25.0,"bandPct":1.25},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":6.0,"bandPct":1.2},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":4.0,"bandPct":0.8},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6}]},{"name":"60EQ 40FI Tax Exempt - Alts","benchmark":"60% Equity / 40% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":27.0,"bandPct":1.35},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":6.0,"bandPct":1.2},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":4.0,"bandPct":0.8},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6}]},{"name":"75EQ 25FI Taxable - MF","benchmark":"75% Equity / 25% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":10.0,"bandPct":2.0},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":46.0,"bandPct":2.3},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":2.5,"bandPct":0.5},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":2.5,"bandPct":0.5}]},{"name":"75EQ 25FI Taxable - Alts","benchmark":"75% Equity / 25% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":11.0,"bandPct":2.2},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":49.0,"bandPct":2.45},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6}]},{"name":"75EQ 25FI Tax Exempt - MF","benchmark":"75% Equity / 25% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":3.5,"bandPct":0.7},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":3.5,"bandPct":0.7},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":46.0,"bandPct":2.3},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":2.5,"bandPct":0.5},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":2.5,"bandPct":0.5}]},{"name":"75EQ 25FI Tax Exempt - Alts","benchmark":"75% Equity / 25% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":5.0,"bandPct":1.0},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":50.0,"bandPct":2.5},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":3.0,"bandPct":0.6},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":3.0,"bandPct":0.6}]},{"name":"85EQ 15FI Taxable - MF","benchmark":"85% Equity / 15% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":2.0,"bandPct":0.4},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":2.0,"bandPct":0.4},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":41.0,"bandPct":2.05},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":8.0,"bandPct":1.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":4.0,"bandPct":0.8},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8}]},{"name":"85EQ 15FI Taxable - Alts","benchmark":"85% Equity / 15% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":44.0,"bandPct":2.2},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":7.0,"bandPct":1.4},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":5.0,"bandPct":1.0},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0}]},{"name":"85EQ 15FI Tax Exempt - MF","benchmark":"85% Equity / 15% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":3.5,"bandPct":0.7},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":3.5,"bandPct":0.7},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":2.0,"bandPct":0.4},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":2.5,"bandPct":0.5},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":2.5,"bandPct":0.5},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":41.0,"bandPct":2.05},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":8.0,"bandPct":1.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":4.0,"bandPct":0.8},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8}]},{"name":"85EQ 15FI Tax Exempt - Alts","benchmark":"85% Equity / 15% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":4.0,"bandPct":0.8},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":2.0,"bandPct":0.4},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":43.0,"bandPct":2.15},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":7.0,"bandPct":1.4},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":8.0,"bandPct":1.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":5.0,"bandPct":1.0},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":5.0,"bandPct":1.0}]},{"name":"90EQ 10FI Taxable","benchmark":"90% Equity / 10% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":6.0,"bandPct":1.2},{"ticker":"MACMX","name":"BlackRock CA Municipal Opportunities Fund","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":3.0,"bandPct":0.6},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":32.0,"bandPct":1.6},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":8.0,"bandPct":1.6},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":8.0,"bandPct":1.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":6.0,"bandPct":1.2},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":6.0,"bandPct":1.2},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8}]},{"name":"90EQ 10FI Tax Exempt","benchmark":"90% Equity / 10% Fixed Income","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DSCO","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":9.0,"bandPct":1.8},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":32.0,"bandPct":1.6},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":12.0,"bandPct":2.4},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":8.0,"bandPct":1.6},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":8.0,"bandPct":1.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":6.0,"bandPct":1.2},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":6.0,"bandPct":1.2},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":4.0,"bandPct":0.8}]},{"name":"100EQ","benchmark":"100% Equity","holdings":[{"ticker":"CASH","name":"Cash","assetClass":"Cash","subClass":"Cash","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"SNSXX","name":"Schwab US Treasury Money Investor","assetClass":"Cash","subClass":"Money Market","geography":"US","targetPct":0.5,"bandPct":0.0},{"ticker":"GCAL","name":"Goldman Sachs California Muni ETF","assetClass":"Fixed Income","subClass":"Tax Exempt","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"DBLIX","name":"DoubleLine Securitized Credit I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"PIMIX","name":"PIMCO Income Instl","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"JSOSX","name":"JPMorgan Strategic Income Opports I","assetClass":"Fixed Income","subClass":"Taxable","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"SAMHX","name":"Virtus Seix High Yield I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"SAMBX","name":"Virtus Seix Floating Rate High Inc I","assetClass":"Alternatives","subClass":"Alternative Credit","geography":"US","targetPct":0.0,"bandPct":0.0},{"ticker":"VOO","name":"Vanguard S&P 500 ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":41.0,"bandPct":2.05},{"ticker":"DHLX","name":"Diamond Hill Large Cap Concentrated ETF","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":10.0,"bandPct":2.0},{"ticker":"TLG","name":"Touchstone Large Company Growth Instl","assetClass":"Equity","subClass":"U.S. Large Cap","geography":"US","targetPct":10.0,"bandPct":2.0},{"ticker":"VKSIX","name":"Virtus KAR Small Mid Cap Core I","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":1.0,"bandPct":0.2},{"ticker":"WIGRX","name":"Wasatch Core Growth Institutional","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":2.0,"bandPct":0.4},{"ticker":"GSSC","name":"Goldman Sachs Active Beta U.S. Small Cap","assetClass":"Equity","subClass":"U.S. Mid and Small Cap","geography":"US","targetPct":9.0,"bandPct":1.8},{"ticker":"BINSX","name":"Baillie Gifford International Alpha I","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":8.0,"bandPct":1.6},{"ticker":"DFAI","name":"Dimensional Intl Core Equity Mkt ETF","assetClass":"Equity","subClass":"International Developed","geography":"Intl Developed","targetPct":6.0,"bandPct":1.2},{"ticker":"APHYX","name":"Artisan Developing World Institutional","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":6.0,"bandPct":1.2},{"ticker":"DFEM","name":"Dimensional Emerging Markets Core Equity ETF","assetClass":"Equity","subClass":"Emerging Markets","geography":"Emerging","targetPct":6.0,"bandPct":1.2}]}]};
+const FUNDDATA = {"asof":"2026-06-11","source":"Morningstar (AdvisorAssist MCP). Trailing returns annualized; sd3 = 3-yr standard deviation. Nulls = not available (fund too new or money market). yld = trailing 12-month yield %.","funds":{"VOO":{"cat":"Large Blend","stars":4,"exp":0.03,"r1":29.74,"r3":23.57,"r5":14.11,"sd3":13.27,"yld":1.03,"medalist":"Gold","a3":-0.03,"b3":1.0,"sh3m":1.32,"sd5":15.83,"r10":15.61,"maxDD":-8.26,"upCap":99.94,"downCap":100.1,"rank3":24.0,"calRet":{"2016":11.93,"2017":21.78,"2018":-4.42,"2019":31.46,"2020":18.35,"2021":28.66,"2022":-18.15,"2023":26.25,"2024":24.98,"2025":17.84,"ytd":11.25},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":99.61,"cash":0.21,"other":0.18},"mcap":{"giant":45.87,"large":34.72,"mid":18.14,"small":0.88,"micro":0.0},"ratios":{"pe":21.96,"pb":4.63,"ps":3.28,"pcf":14.61,"divYld":1.23},"regions":{"northAmerica":99.58,"latinAmerica":0.0,"uk":0.03,"europeDev":0.29,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.1},"sectors":{"basicMaterials":1.78,"consumerCyclical":10.16,"financialServices":11.64,"realEstate":1.92,"energy":3.51,"industrials":8.31,"technology":35.67,"consumerDefensive":4.9,"healthcare":8.51,"utilities":2.35,"communication":11.25},"fi":null},"DHLX":{"cat":"Large Value","stars":1,"exp":0.55,"r1":2.62,"r3":13.84,"r5":6.66,"sd3":13.42,"yld":1.42,"medalist":null,"a3":-3.27,"b3":0.71,"sh3m":0.69,"sd5":15.98,"r10":null,"maxDD":-9.04,"upCap":68.78,"downCap":86.48,"rank3":90.0,"calRet":{"2022":-12.62,"2023":17.32,"2024":14.34,"2025":8.97,"ytd":-0.64},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":98.84,"cash":1.16,"other":0.0},"mcap":{"giant":15.1,"large":34.36,"mid":49.38,"small":0.0,"micro":0.0},"ratios":{"pe":16.87,"pb":2.66,"ps":2.22,"pcf":12.3,"divYld":1.8},"regions":{"northAmerica":100.0,"latinAmerica":0.0,"uk":0.0,"europeDev":0.0,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":{"basicMaterials":3.9,"consumerCyclical":4.3,"financialServices":24.08,"realEstate":4.73,"energy":5.76,"industrials":14.62,"technology":13.61,"consumerDefensive":10.46,"healthcare":14.02,"utilities":0.0,"communication":4.52},"fi":null},"TLG":{"cat":"Large Growth","stars":3,"exp":0.67,"r1":17.05,"r3":22.91,"r5":11.31,"sd3":18.49,"yld":0.0,"medalist":null,"a3":-3.99,"b3":1.24,"sh3m":0.96,"sd5":19.41,"r10":15.85,"maxDD":-14.99,"upCap":102.62,"downCap":113.52,"rank3":66.0,"calRet":{"2016":-2.59,"2017":38.59,"2018":-5.09,"2019":36.53,"2020":29.21,"2021":21.42,"2022":-26.39,"2023":33.47,"2024":29.53,"2025":15.3,"ytd":5.41},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":99.77,"cash":0.23,"other":0.0},"mcap":{"giant":59.4,"large":29.76,"mid":10.61,"small":0.0,"micro":0.0},"ratios":{"pe":27.09,"pb":8.76,"ps":7.45,"pcf":18.27,"divYld":0.37},"regions":{"northAmerica":98.32,"latinAmerica":0.0,"uk":0.0,"europeDev":1.68,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":{"basicMaterials":0.0,"consumerCyclical":8.78,"financialServices":4.29,"realEstate":0.0,"energy":0.0,"industrials":11.19,"technology":52.55,"consumerDefensive":0.0,"healthcare":2.8,"utilities":0.0,"communication":20.39},"fi":null},"VKSIX":{"cat":"Mid-Cap Growth","stars":2,"exp":0.98,"r1":-9.54,"r3":4.61,"r5":-0.4,"sd3":16.62,"yld":0.0,"medalist":null,"a3":-15.95,"b3":0.98,"sh3m":0.07,"sd5":18.5,"r10":null,"maxDD":-17.26,"upCap":67.16,"downCap":164.96,"rank3":95.0,"calRet":{"2016":38.81,"2017":33.45,"2018":19.52,"2019":-23.83,"2020":23.61,"2021":9.08,"2022":-4.36,"2023":-6.82},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":98.91,"cash":1.09,"other":0.0},"mcap":{"giant":0.0,"large":0.0,"mid":47.34,"small":49.85,"micro":1.72},"ratios":{"pe":20.87,"pb":3.44,"ps":2.15,"pcf":15.3,"divYld":0.94},"regions":{"northAmerica":100.0,"latinAmerica":0.0,"uk":0.0,"europeDev":0.0,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":{"basicMaterials":0.0,"consumerCyclical":12.53,"financialServices":17.85,"realEstate":0.0,"energy":0.0,"industrials":37.07,"technology":20.9,"consumerDefensive":5.45,"healthcare":6.19,"utilities":0.0,"communication":0.0},"fi":null},"WIGRX":{"cat":"Small Growth","stars":3,"exp":1.05,"r1":-1.13,"r3":9.83,"r5":0.86,"sd3":20.15,"yld":0.0,"medalist":"Silver","a3":-15.43,"b3":1.26,"sh3m":0.33,"sd5":21.31,"r10":null,"maxDD":-22.62,"upCap":91.72,"downCap":191.12,"rank3":82.0,"calRet":{"2016":10.71,"2017":24.47,"2018":-3.46,"2019":33.43,"2020":36.76,"2021":21.17,"2022":-30.74,"2023":33.58,"2024":13.31,"2025":-10.33,"ytd":2.12},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":99.33,"cash":0.67,"other":0.0},"mcap":{"giant":0.0,"large":6.14,"mid":8.29,"small":73.02,"micro":11.88},"ratios":{"pe":24.49,"pb":3.51,"ps":2.8,"pcf":17.18,"divYld":0.47},"regions":{"northAmerica":93.82,"latinAmerica":0.0,"uk":0.0,"europeDev":0.0,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":6.18},"sectors":{"basicMaterials":5.08,"consumerCyclical":11.21,"financialServices":10.3,"realEstate":0.0,"energy":0.0,"industrials":33.8,"technology":21.86,"consumerDefensive":5.0,"healthcare":12.76,"utilities":0.0,"communication":0.0},"fi":null},"GSSC":{"cat":"Small Blend","stars":3,"exp":0.2,"r1":33.01,"r3":18.84,"r5":7.49,"sd3":19.43,"yld":1.07,"medalist":"Bronze","a3":-6.4,"b3":1.19,"sh3m":0.75,"sd5":19.89,"r10":null,"maxDD":-17.93,"upCap":109.62,"downCap":167.65,"rank3":35.0,"calRet":{"2018":-8.72,"2019":23.43,"2020":15.85,"2021":24.05,"2022":-16.87,"2023":17.37,"2024":10.97,"2025":10.71,"ytd":14.31},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":98.52,"cash":1.48,"other":0.0},"mcap":{"giant":0.0,"large":0.0,"mid":7.46,"small":34.0,"micro":56.87},"ratios":{"pe":15.39,"pb":1.99,"ps":1.04,"pcf":7.19,"divYld":1.13},"regions":{"northAmerica":98.24,"latinAmerica":0.99,"uk":0.12,"europeDev":0.2,"europeEmrg":0.0,"africaME":0.09,"japan":0.0,"australasia":0.0,"asiaDev":0.23,"asiaEmrg":0.14},"sectors":{"basicMaterials":3.7,"consumerCyclical":10.31,"financialServices":16.96,"realEstate":4.32,"energy":4.09,"industrials":17.34,"technology":17.97,"consumerDefensive":3.89,"healthcare":16.75,"utilities":2.12,"communication":2.54},"fi":null},"BINSX":{"cat":"Foreign Large Growth","stars":2,"exp":0.69,"r1":12.05,"r3":13.34,"r5":1.61,"sd3":15.2,"yld":0.0,"medalist":null,"a3":-6.35,"b3":1.0,"sh3m":0.59,"sd5":19.02,"r10":null,"maxDD":-15.54,"upCap":91.15,"downCap":131.59,"rank3":51.0,"calRet":{"2016":5.06,"2017":34.91,"2018":-16.68,"2019":32.11,"2020":26.36,"2021":-0.8,"2022":-28.67,"2023":18.6,"2024":4.93,"2025":19.45,"ytd":8.48},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":100.48,"cash":-0.48,"other":0.0},"mcap":{"giant":49.61,"large":29.29,"mid":16.47,"small":3.07,"micro":0.23},"ratios":{"pe":14.77,"pb":2.62,"ps":2.52,"pcf":11.79,"divYld":2.04},"regions":{"northAmerica":9.05,"latinAmerica":7.12,"uk":4.99,"europeDev":33.26,"europeEmrg":0.0,"africaME":1.9,"japan":13.67,"australasia":0.0,"asiaDev":16.84,"asiaEmrg":13.18},"sectors":{"basicMaterials":11.24,"consumerCyclical":8.65,"financialServices":23.17,"realEstate":0.0,"energy":2.51,"industrials":13.03,"technology":24.14,"consumerDefensive":5.35,"healthcare":3.41,"utilities":0.0,"communication":8.51},"fi":null},"DFAI":{"cat":"Foreign Large Blend","stars":4,"exp":0.18,"r1":26.63,"r3":19.91,"r5":9.88,"sd3":13.15,"yld":3.02,"medalist":"Gold","a3":0.53,"b3":0.91,"sh3m":1.1,"sd5":15.21,"r10":null,"maxDD":-10.5,"upCap":93.99,"downCap":91.05,"rank3":33.0,"calRet":{"2016":13.75,"2017":-12.86,"2018":17.57,"2019":4.8,"2020":33.92,"2021":10.26},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":99.83,"cash":0.01,"other":0.16},"mcap":{"giant":39.78,"large":34.07,"mid":18.94,"small":4.37,"micro":0.55},"ratios":{"pe":15.16,"pb":2.0,"ps":1.44,"pcf":9.35,"divYld":3.07},"regions":{"northAmerica":11.51,"latinAmerica":0.05,"uk":11.89,"europeDev":42.44,"europeEmrg":0.0,"africaME":1.37,"japan":23.46,"australasia":6.2,"asiaDev":2.87,"asiaEmrg":0.21},"sectors":{"basicMaterials":8.62,"consumerCyclical":8.7,"financialServices":22.59,"realEstate":1.4,"energy":6.58,"industrials":18.86,"technology":10.42,"consumerDefensive":6.47,"healthcare":8.63,"utilities":3.84,"communication":3.88},"fi":null},"APHYX":{"cat":"Diversified Emerging Mkts","stars":2,"exp":1.05,"r1":-7.32,"r3":14.43,"r5":-1.57,"sd3":18.49,"yld":0.0,"medalist":"Bronze","a3":-2.94,"b3":0.88,"sh3m":0.57,"sd5":22.63,"r10":null,"maxDD":-25.06,"upCap":86.02,"downCap":110.45,"rank3":92.0,"calRet":{"2016":12.23,"2017":35.36,"2018":-15.44,"2019":41.97,"2020":81.64,"2021":-9.64,"2022":-41.15,"2023":29.69,"2024":28.41,"2025":8.08,"ytd":-2.61},"alloc":{"fi":0.0,"pref":0.0,"conv":0.0,"eq":96.55,"cash":3.45,"other":0.0},"mcap":{"giant":41.08,"large":30.39,"mid":15.34,"small":0.0,"micro":0.0},"ratios":{"pe":23.27,"pb":4.05,"ps":4.4,"pcf":9.1,"divYld":0.71},"regions":{"northAmerica":34.56,"latinAmerica":9.82,"uk":0.0,"europeDev":8.03,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":9.63,"asiaEmrg":37.96},"sectors":{"basicMaterials":0.0,"consumerCyclical":26.56,"financialServices":17.07,"realEstate":1.89,"energy":0.0,"industrials":1.17,"technology":32.68,"consumerDefensive":5.38,"healthcare":4.25,"utilities":0.0,"communication":11.0},"fi":null},"DFEM":{"cat":"Diversified Emerging Mkts","stars":3,"exp":0.39,"r1":49.75,"r3":24.22,"r5":null,"sd3":16.29,"yld":2.71,"medalist":"Silver","a3":2.32,"b3":1.06,"sh3m":1.13,"sd5":null,"r10":null,"maxDD":-11.88,"upCap":102.94,"downCap":83.73,"rank3":48.0,"calRet":{"2016":13.62,"2017":7.79,"2018":29.15,"2019":24.42},"alloc":{"fi":0.0,"pref":0.02,"conv":0.0,"eq":100.29,"cash":-0.33,"other":0.02},"mcap":{"giant":40.31,"large":27.89,"mid":21.02,"small":7.72,"micro":2.86},"ratios":{"pe":12.92,"pb":1.92,"ps":1.4,"pcf":8.67,"divYld":2.54},"regions":{"northAmerica":0.6,"latinAmerica":5.48,"uk":0.01,"europeDev":0.51,"europeEmrg":2.22,"africaME":7.31,"japan":0.0,"australasia":0.0,"asiaDev":47.53,"asiaEmrg":36.33},"sectors":{"basicMaterials":7.57,"consumerCyclical":8.87,"financialServices":15.05,"realEstate":1.86,"energy":3.79,"industrials":10.68,"technology":37.93,"consumerDefensive":3.46,"healthcare":3.48,"utilities":2.04,"communication":5.28},"fi":null},"GCAL":{"cat":"Muni California Intermediate","stars":1,"exp":0.3,"r1":6.84,"r3":null,"r5":null,"sd3":null,"yld":2.93,"medalist":null,"a3":null,"b3":null,"sh3m":null,"sd5":null,"r10":null,"maxDD":null,"upCap":null,"downCap":null,"rank3":null,"calRet":{"2016":4.4,"2017":1.5},"alloc":{"fi":97.04,"pref":0.0,"conv":0.0,"eq":0.0,"cash":2.96,"other":0.0},"mcap":null,"ratios":null,"regions":{"northAmerica":87.17,"latinAmerica":7.36,"uk":0.0,"europeDev":0.0,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":4.75,"asiaEmrg":0.71},"sectors":null,"fi":{"maturity":11.81,"duration":5.54,"creditQuality":{"aaa":5.1,"aa":40.4,"a":21.2,"bbb":13.1,"bb":3.0,"b":0.0,"belowB":0.0,"nr":17.2}}},"MACMX":{"cat":"Muni California Long","stars":3,"exp":0.47,"r1":5.81,"r3":4.01,"r5":1.16,"sd3":4.67,"yld":3.05,"medalist":null,"a3":0.02,"b3":0.8,"sh3m":-0.14,"sd5":5.63,"r10":null,"maxDD":-3.74,"upCap":84.09,"downCap":68.27,"rank3":43.0,"calRet":{"2016":0.42,"2017":7.24,"2018":1.25,"2019":6.42,"2020":1.46,"2021":4.7,"2022":-8.14,"2023":5.27,"2024":3.31,"2025":3.15,"ytd":1.52},"alloc":{"fi":94.79,"pref":0.0,"conv":0.0,"eq":0.03,"cash":5.18,"other":0.0},"mcap":null,"ratios":null,"regions":{"northAmerica":95.71,"latinAmerica":4.29,"uk":0.0,"europeDev":0.0,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":null,"fi":{"maturity":16.3,"duration":8.12,"creditQuality":{"aaa":11.6,"aa":63.3,"a":7.7,"bbb":1.4,"bb":0.0,"b":0.0,"belowB":0.1,"nr":15.7}}},"DSCO":{"cat":"Securitized Bond - Diversified","stars":4,"exp":0.5,"r1":5.39,"r3":8.96,"r5":2.69,"sd3":2.81,"yld":4.14,"medalist":null,"a3":4.21,"b3":0.38,"sh3m":1.44,"sd5":4.06,"r10":null,"maxDD":-1.04,"upCap":73.67,"downCap":-30.19,"rank3":7.0,"calRet":{"2016":-5.09,"2017":5.72,"2018":-13.32,"2019":9.69,"2020":10.61,"2021":6.49,"2022":1.4},"alloc":{"fi":93.51,"pref":0.0,"conv":0.0,"eq":0.0,"cash":6.49,"other":0.0},"mcap":null,"ratios":null,"regions":{"northAmerica":90.5,"latinAmerica":5.64,"uk":2.8,"europeDev":0.35,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.7},"sectors":null,"fi":{"maturity":4.78,"duration":1.78,"creditQuality":{"aaa":21.0,"aa":30.1,"a":10.7,"bbb":23.8,"bb":6.4,"b":3.4,"belowB":0.0,"nr":4.7}}},"PIMIX":{"cat":"Multisector Bond","stars":4,"exp":0.54,"r1":8.26,"r3":7.94,"r5":3.79,"sd3":4.62,"yld":5.13,"medalist":"Gold","a3":3.59,"b3":0.78,"sh3m":0.67,"sd5":5.57,"r10":null,"maxDD":-2.93,"upCap":105.37,"downCap":40.98,"rank3":22.0,"calRet":{"2016":8.72,"2017":8.6,"2018":0.58,"2019":8.05,"2020":5.8,"2021":2.61,"2022":-7.81,"2023":9.32,"2024":5.42,"2025":11.04,"ytd":0.99},"alloc":{"fi":162.4,"pref":0.02,"conv":0.01,"eq":0.44,"cash":-62.69,"other":-0.18},"mcap":null,"ratios":null,"regions":{"northAmerica":76.99,"latinAmerica":6.94,"uk":8.14,"europeDev":2.17,"europeEmrg":0.95,"africaME":1.45,"japan":0.67,"australasia":2.67,"asiaDev":0.01,"asiaEmrg":0.0},"sectors":null,"fi":{"maturity":9.29,"duration":6.13,"creditQuality":{"aaa":13.7,"aa":59.9,"a":3.5,"bbb":10.3,"bb":6.6,"b":2.0,"belowB":4.1,"nr":0.0}}},"JSOSX":{"cat":"Nontraditional Bond","stars":3,"exp":0.75,"r1":3.78,"r3":4.8,"r5":3.34,"sd3":0.51,"yld":5.1,"medalist":"Bronze","a3":-0.02,"b3":-0.04,"sh3m":0.0,"sd5":0.86,"r10":null,"maxDD":null,"upCap":26.78,"downCap":-39.54,"rank3":73.0,"calRet":{"2016":9.18,"2017":3.34,"2018":0.76,"2019":3.97,"2020":1.55,"2021":0.64,"2022":0.46,"2023":5.35,"2024":5.35,"2025":4.05,"ytd":1.44},"alloc":{"fi":38.99,"pref":0.03,"conv":3.47,"eq":0.05,"cash":57.43,"other":0.03},"mcap":null,"ratios":null,"regions":{"northAmerica":85.08,"latinAmerica":0.0,"uk":1.07,"europeDev":10.45,"europeEmrg":0.0,"africaME":0.0,"japan":0.64,"australasia":2.76,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":null,"fi":{"maturity":1.08,"duration":0.6,"creditQuality":{"aaa":55.5,"aa":15.7,"a":21.1,"bbb":3.0,"bb":1.2,"b":0.3,"belowB":0.4,"nr":2.8}}},"SAMHX":{"cat":"High Yield Bond","stars":3,"exp":0.66,"r1":7.13,"r3":8.14,"r5":3.73,"sd3":3.88,"yld":6.03,"medalist":null,"a3":3.57,"b3":0.52,"sh3m":0.84,"sd5":6.6,"r10":null,"maxDD":-2.02,"upCap":75.89,"downCap":-12.53,"rank3":73.0,"calRet":{"2016":13.3,"2017":6.99,"2018":-1.7,"2019":12.91,"2020":9.93,"2021":3.88,"2022":-10.51,"2023":12.87,"2024":7.04,"2025":7.33,"ytd":1.25},"alloc":{"fi":93.95,"pref":0.82,"conv":0.97,"eq":0.0,"cash":4.26,"other":0.0},"mcap":null,"ratios":null,"regions":{"northAmerica":89.2,"latinAmerica":0.01,"uk":5.94,"europeDev":1.93,"europeEmrg":0.0,"africaME":1.21,"japan":0.0,"australasia":1.71,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":null,"fi":null},"SAMBX":{"cat":"Bank Loan","stars":4,"exp":0.63,"r1":7.26,"r3":8.5,"r5":5.97,"sd3":2.17,"yld":9.83,"medalist":"Gold","a3":3.54,"b3":0.04,"sh3m":1.65,"sd5":3.24,"r10":null,"maxDD":-1.01,"upCap":42.27,"downCap":-76.44,"rank3":21.0,"calRet":{"2016":11.14,"2017":3.87,"2018":0.22,"2019":6.63,"2020":0.38,"2021":5.47,"2022":-0.89,"2023":12.0,"2024":8.57,"2025":5.83,"ytd":2.54},"alloc":{"fi":96.28,"pref":0.02,"conv":0.0,"eq":0.0,"cash":3.7,"other":0.0},"mcap":null,"ratios":null,"regions":{"northAmerica":97.54,"latinAmerica":0.0,"uk":0.0,"europeDev":2.09,"europeEmrg":0.0,"africaME":0.25,"japan":0.12,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.0},"sectors":null,"fi":null},"SNSXX":{"cat":"US Treasury Money Market","stars":null,"exp":null,"r1":null,"r3":null,"r5":null,"sd3":null,"yld":null,"alloc":{"fi":0,"pref":0,"conv":0,"eq":0,"cash":100.0,"other":0},"mcap":null,"ratios":null,"regions":null,"sectors":null,"fi":null},"DBLIX":{"cat":"Securitized Bond - Diversified","stars":null,"exp":null,"r1":null,"r3":null,"r5":null,"sd3":null,"yld":null,"medalist":null,"a3":null,"b3":null,"sh3m":null,"sd5":null,"r10":null,"maxDD":null,"upCap":null,"downCap":null,"rank3":null,"alloc":{"fi":93.51,"pref":0.0,"conv":0.0,"eq":0.0,"cash":6.49,"other":0.0},"mcap":null,"ratios":null,"sectors":null,"regions":{"northAmerica":90.5,"latinAmerica":5.64,"uk":2.8,"europeDev":0.35,"europeEmrg":0.0,"africaME":0.0,"japan":0.0,"australasia":0.0,"asiaDev":0.0,"asiaEmrg":0.7},"fi":{"maturity":4.78,"duration":1.78,"creditQuality":{"aaa":21.0,"aa":30.1,"a":10.7,"bbb":23.8,"bb":6.4,"b":3.4,"belowB":0.0,"nr":4.7}},"note":"Mutual-fund (Class I) share class of the DoubleLine Securitized Credit strategy; ETF share class is DSCO. Portfolio characteristics (asset mix, regions, duration/credit quality) are shared across share classes and shown from DSCO. 0% target \u2014 legacy/exit position in the 100EQ model."}},"corr":{"APHYX|BINSX":0.845,"APHYX|DFAI":0.24,"APHYX|DFEM":-0.489,"APHYX|DHLX":0.995,"APHYX|DSCO":0.587,"APHYX|GSSC":0.654,"APHYX|JSOSX":0.278,"APHYX|MACMX":0.567,"APHYX|PIMIX":0.655,"APHYX|SAMBX":0.214,"APHYX|SAMHX":0.761,"APHYX|TLG":0.785,"APHYX|VKSIX":0.114,"APHYX|VOO":0.654,"APHYX|WIGRX":0.823,"BINSX|DFAI":-0.339,"BINSX|DFEM":-0.558,"BINSX|DHLX":0.907,"BINSX|DSCO":0.64,"BINSX|GSSC":0.828,"BINSX|JSOSX":0.347,"BINSX|MACMX":0.787,"BINSX|PIMIX":0.843,"BINSX|SAMBX":0.36,"BINSX|SAMHX":0.812,"BINSX|TLG":0.875,"BINSX|VKSIX":0.027,"BINSX|VOO":0.79,"BINSX|WIGRX":0.761,"DFAI|DFEM":0.706,"DFAI|DSCO":-0.086,"DFAI|GSSC":-0.283,"DFAI|JSOSX":-0.177,"DFAI|MACMX":-0.794,"DFAI|PIMIX":-0.396,"DFAI|SAMBX":-0.325,"DFAI|SAMHX":-0.017,"DFAI|TLG":-0.381,"DFAI|VKSIX":0.055,"DFAI|VOO":-0.337,"DFAI|WIGRX":0.011,"DFEM|DSCO":-0.392,"DFEM|JSOSX":-0.514,"DFEM|MACMX":-0.313,"DFEM|PIMIX":-0.753,"DFEM|SAMBX":-0.441,"DFEM|SAMHX":-0.434,"DFEM|TLG":-0.363,"DFEM|VKSIX":-0.597,"DFEM|VOO":-0.372,"DFEM|WIGRX":-0.357,"DHLX|GSSC":0.988,"DHLX|JSOSX":0.996,"DHLX|MACMX":0.988,"DHLX|PIMIX":0.898,"DHLX|SAMBX":0.972,"DHLX|SAMHX":0.983,"DHLX|TLG":0.999,"DHLX|VOO":0.996,"DHLX|WIGRX":0.904,"DSCO|GSSC":0.712,"DSCO|JSOSX":-0.136,"DSCO|MACMX":0.334,"DSCO|PIMIX":0.268,"DSCO|SAMBX":0.025,"DSCO|SAMHX":0.353,"DSCO|TLG":0.672,"DSCO|VKSIX":-0.355,"DSCO|VOO":0.62,"DSCO|WIGRX":0.596,"GSSC|JSOSX":0.457,"GSSC|MACMX":0.865,"GSSC|PIMIX":0.761,"GSSC|SAMBX":0.647,"GSSC|SAMHX":0.875,"GSSC|TLG":0.928,"GSSC|VKSIX":-0.216,"GSSC|VOO":0.975,"GSSC|WIGRX":0.844,"JSOSX|MACMX":0.256,"JSOSX|PIMIX":0.653,"JSOSX|SAMBX":0.848,"JSOSX|SAMHX":0.699,"JSOSX|TLG":0.192,"JSOSX|VKSIX":0.24,"JSOSX|VOO":0.356,"JSOSX|WIGRX":0.237,"MACMX|PIMIX":0.789,"MACMX|SAMBX":0.484,"MACMX|SAMHX":0.728,"MACMX|TLG":0.896,"MACMX|VKSIX":-0.002,"MACMX|VOO":0.886,"MACMX|WIGRX":0.766,"PIMIX|SAMBX":0.67,"PIMIX|SAMHX":0.913,"PIMIX|TLG":0.721,"PIMIX|VKSIX":0.197,"PIMIX|VOO":0.773,"PIMIX|WIGRX":0.612,"SAMBX|SAMHX":0.733,"SAMBX|TLG":0.403,"SAMBX|VKSIX":-0.061,"SAMBX|VOO":0.618,"SAMBX|WIGRX":0.408,"SAMHX|TLG":0.73,"SAMHX|VKSIX":0.081,"SAMHX|VOO":0.82,"SAMHX|WIGRX":0.793,"TLG|VKSIX":-0.112,"TLG|VOO":0.916,"TLG|WIGRX":0.858,"VKSIX|VOO":-0.131,"VKSIX|WIGRX":-0.021,"VOO|WIGRX":0.821},"mirAsof":"2026-05-31"};
+/*ANALYTICS_EMBED*/
+let state = load();
+let route = { view: "overview", modelId: null, tab: "alloc" };
+let charts = [];
+let editingId = null;
+
+function load(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(LS_KEY)); } catch(e){}
+  if (!s || !Array.isArray(s.models)) s = { models: [] };
+  if (typeof SEED !== "undefined" && s.seedVersion !== SEED.version) {
+    SEED.models.forEach(sm=>{
+      const idx = s.models.findIndex(m=>m.name===sm.name);
+      const old = idx>=0 ? s.models[idx] : null;
+      const holdings = sm.holdings.map(h=>{
+        const o = old ? old.holdings.find(x=>x.ticker===h.ticker) : null;
+        return { ...h, currentPct: o ? o.currentPct : null, starRating: o?.starRating ?? null,
+                 expenseRatio: o?.expenseRatio ?? null, lastRefreshed: o?.lastRefreshed ?? null };
+      });
+      const model = { id: old ? old.id : uid(), name: sm.name, benchmark: sm.benchmark, holdings,
+                      createdAt: old ? old.createdAt : new Date().toISOString(), updatedAt: new Date().toISOString() };
+      if (old) s.models[idx] = model; else s.models.push(model);
+    });
+    s.seedVersion = SEED.version;
+    localStorage.setItem(LS_KEY, JSON.stringify(s));
+  }
+  return s;
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function uid(){ return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmt(n, d=1){ return (n===null||n===undefined||isNaN(n)) ? "&mdash;" : Number(n).toFixed(d); }
+
+/* ---------- Flags & data quality ---------- */
+function computeFlags(m){
+  const flags = [];
+  const sum = m.holdings.reduce((a,h)=>a+(+h.targetPct||0),0);
+  if (m.holdings.length === 0)
+    flags.push({lvl:"INFO", cat:"COMPLETENESS", msg:"Model has no holdings yet.", res:"Edit the model to add holdings."});
+  if (m.holdings.length && Math.abs(sum-100) > 0.5)
+    flags.push({lvl:"HIGH", cat:"VALIDITY", msg:`Target weights sum to ${sum.toFixed(1)}% (should be 100%).`, res:"Adjust target weights so they total 100%."});
+  const seen = {};
+  m.holdings.forEach(h=>{ seen[h.ticker]=(seen[h.ticker]||0)+1; });
+  Object.entries(seen).filter(([,c])=>c>1).forEach(([t])=>
+    flags.push({lvl:"HIGH", cat:"CONSISTENCY", msg:`Duplicate ticker ${t} appears more than once.`, res:"Merge the duplicate rows."}));
+  const noCurrent = [];
+  m.holdings.forEach(h=>{
+    if (!h.assetClass) flags.push({lvl:"WARNING", cat:"COMPLETENESS", msg:`${h.ticker}: missing asset class.`, res:"Set a classification (Morningstar refresh can fill this once wired)."});
+    if (h.currentPct !== null && h.currentPct !== undefined && h.currentPct !== "" ) {
+      const drift = h.currentPct - h.targetPct;
+      const band = (h.bandPct ?? 0) || 0;
+      if (band > 0 && Math.abs(drift) > band)
+        flags.push({lvl:"HIGH", cat:"ACCURACY", msg:`${h.ticker} out of band: ${drift>0?"+":""}${drift.toFixed(1)}% vs target (band ±${band}%).`, res:"Review rebalancing trade to bring back in band."});
+    } else if (h.targetPct > 0) {
+      noCurrent.push(h.ticker);
+    }
+    if (h.lastRefreshed) {
+      const days = (Date.now() - new Date(h.lastRefreshed)) / 864e5;
+      if (days > 7) flags.push({lvl:"WARNING", cat:"CURRENCY", msg:`${h.ticker}: market data is ${Math.floor(days)} days old.`, res:"Refresh from Morningstar."});
+    }
+  });
+  if (noCurrent.length)
+    flags.push({lvl:"INFO", cat:"CURRENCY", msg:`${noCurrent.length} holding${noCurrent.length>1?"s":""} with no current weight entered (${noCurrent.slice(0,6).join(", ")}${noCurrent.length>6?", …":""}).`, res:"Enter current weights (or refresh from custodian data) to enable drift monitoring."});
+  return flags;
+}
+function qualityScore(m, flags){
+  flags = flags || computeFlags(m);
+  let s = 100;
+  s -= Math.min(25, flags.filter(f=>f.lvl==="HIGH").length * 5);
+  s -= Math.min(10, flags.filter(f=>f.lvl==="WARNING").length * 2);
+  const incomplete = m.holdings.filter(h=>!h.assetClass || !h.name).length;
+  s -= Math.min(20, incomplete * 3);
+  return Math.max(0, s);
+}
+function qBadge(score, extra=""){
+  const cls = score>=90 ? "q-green" : score>=70 ? "q-yellow" : "q-red";
+  const lbl = score>=90 ? "GREEN" : score>=70 ? "YELLOW" : "RED";
+  return `<span class="badge ${cls}"><span class="dot"></span>${score}/100 ${lbl}${extra}</span>`;
+}
+
+/* ---------- Rendering ---------- */
+function destroyCharts(){ charts.forEach(c=>c.destroy()); charts = []; }
+
+function render(){
+  destroyCharts();
+  renderTabs();
+  const v = document.getElementById("view");
+  if (route.view === "assum") v.innerHTML = assumHTML();
+  else if (route.view === "overview" || !state.models.find(m=>m.id===route.modelId)) v.innerHTML = overviewHTML();
+  else v.innerHTML = modelHTML(state.models.find(m=>m.id===route.modelId));
+  bindView();
+  renderHeaderBadge();
+}
+function renderHeaderBadge(){
+  const all = state.models.flatMap(m=>computeFlags(m));
+  const h = all.filter(f=>f.lvl==="HIGH").length, w = all.filter(f=>f.lvl==="WARNING").length;
+  document.getElementById("hdrBadge").innerHTML = state.models.length
+    ? `<span class="badge ${h? "q-red" : w? "q-yellow":"q-green"}"><span class="dot"></span>${h} high &middot; ${w} warn</span>` : "";
+}
+function renderTabs(){
+  const t = document.getElementById("mainTabs");
+  if (state.models.length > 6) {
+    t.innerHTML = `<button data-nav="overview" class="${route.view==="overview"?"active":""}">Overview</button>
+      <button data-nav="assum" class="${route.view==="assum"?"active":""}">Assumptions</button>
+      <div style="display:flex;align-items:center;padding:4px 10px">
+      <select id="modelSel" style="min-width:260px">
+        <option value="">— Select model —</option>
+        ${state.models.map(m=>`<option value="${m.id}" ${route.modelId===m.id&&route.view==="model"?"selected":""}>${esc(m.name)}</option>`).join("")}
+      </select></div>`;
+    t.querySelectorAll("[data-nav]").forEach(b=>b.onclick = ()=>{ route={view:b.dataset.nav,modelId:null,tab:"alloc"}; render(); });
+    t.querySelector("#modelSel").onchange = (e)=>{
+      if (e.target.value) { route={view:"model",modelId:e.target.value,tab:route.tab||"alloc"}; render(); }
+    };
+  } else {
+    let html = `<button data-nav="overview" class="${route.view==="overview"?"active":""}">Overview</button>
+      <button data-nav="assum" class="${route.view==="assum"?"active":""}">Assumptions</button>`;
+    state.models.forEach(m=>{
+      html += `<button data-nav="${m.id}" class="${route.modelId===m.id&&route.view==="model"?"active":""}">${esc(m.name)}</button>`;
+    });
+    t.innerHTML = html;
+    t.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      if (b.dataset.nav==="overview" || b.dataset.nav==="assum") route = {view:b.dataset.nav, modelId:null, tab:"alloc"};
+      else route = {view:"model", modelId:b.dataset.nav, tab:route.tab||"alloc"};
+      render();
+    });
+  }
+}
+
+function overviewHTML(){
+  if (!state.models.length) return `
+    <div class="card empty">
+      <h3>No models yet</h3>
+      <p>Create your first model portfolio, or load a sample to see how the dashboard works.</p>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center">
+        <button class="primary" onclick="openModelDialog(null)">+ New Model</button>
+        <button onclick="loadSample()">Load sample model</button>
+      </div>
+    </div>`;
+  let kpi = { models: state.models.length, holdings: 0, high: 0, warn: 0 };
+  let cards = "";
+  state.models.forEach(m=>{
+    const flags = computeFlags(m);
+    const score = qualityScore(m, flags);
+    kpi.holdings += m.holdings.length;
+    kpi.high += flags.filter(f=>f.lvl==="HIGH").length;
+    kpi.warn += flags.filter(f=>f.lvl==="WARNING").length;
+    const sum = m.holdings.reduce((a,h)=>a+(+h.targetPct||0),0);
+    cards += `<div class="card modelcard" data-open="${m.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><strong>${esc(m.name)}</strong><div class="muted" style="font-size:12px">${esc(m.benchmark||"No benchmark set")} &middot; ${m.holdings.length} holdings &middot; targets ${sum.toFixed(0)}%</div></div>
+        <div style="display:flex;gap:8px;align-items:center">${qBadge(score)}
+          ${flags.filter(f=>f.lvl==="HIGH").length?`<span class="badge q-red">&#9888; ${flags.filter(f=>f.lvl==="HIGH").length}</span>`:""}
+          <button class="sm" data-edit="${m.id}">Edit</button></div>
+      </div></div>`;
+  });
+  return `
+    <div class="kpis">
+      <div class="kpi"><div class="v">${kpi.models}</div><div class="l">Models</div></div>
+      <div class="kpi"><div class="v">${kpi.holdings}</div><div class="l">Holdings</div></div>
+      <div class="kpi"><div class="v" style="color:${kpi.high?"var(--red)":"var(--green)"}">${kpi.high}</div><div class="l">High Flags</div></div>
+      <div class="kpi"><div class="v" style="color:${kpi.warn?"var(--yellow)":"var(--green)"}">${kpi.warn}</div><div class="l">Warnings</div></div>
+    </div>${cards}`;
+}
+
+function modelHTML(m){
+  const flags = computeFlags(m);
+  const score = qualityScore(m, flags);
+  const sub = route.tab;
+  const subTabs = `<div class="tabs" style="margin-bottom:14px">
+    ${["alloc:Allocation","holdings:Holdings","exposures:Exposures","perf:Performance","whatif:What-If Lab","sleeveopt:Sleeve Optimizer","rebal:Rebalance","flags:Data Health"].map(s=>{
+      const [k,l]=s.split(":");
+      const cnt = k==="flags" && flags.length ? ` (${flags.length})` : "";
+      return `<button data-sub="${k}" class="${sub===k?"active":""}">${l}${cnt}</button>`;
+    }).join("")}</div>`;
+  let body = "";
+  if (sub==="alloc") body = allocHTML(m);
+  else if (sub==="holdings") body = holdingsHTML(m);
+  else if (sub==="perf") body = perfHTML(m);
+  else if (sub==="exposures") body = exposuresHTML(m);
+  else if (sub==="whatif") body = whatifHTML(m);
+  else if (sub==="sleeveopt") body = sleeveOptHTML(m);
+  else if (sub==="rebal") body = rebalHTML(m);
+  else body = flagsHTML(flags);
+  return `
+    <div class="toolbar">
+      <h2 style="font-size:16px">${esc(m.name)}</h2>
+      ${qBadge(score)}
+      <span class="muted" style="font-size:12px">${esc(m.benchmark||"")}</span>
+      <div class="spacer"></div>
+      <button class="sm" data-edit="${m.id}">Edit model</button>
+    </div>
+    ${subTabs}${body}`;
+}
+
+function aggBy(m, key){
+  const agg = {};
+  m.holdings.forEach(h=>{
+    const k = h[key] || "Unclassified";
+    agg[k] = (agg[k]||0) + (+h.targetPct||0);
+  });
+  return agg;
+}
+
+function allocHTML(m){
+  if (!m.holdings.length) return `<div class="card empty"><h3>No holdings</h3><p>Edit the model to add holdings.</p></div>`;
+  const hasCurrent = m.holdings.some(h=>h.currentPct!==null && h.currentPct!==undefined && h.currentPct!=="");
+  return `
+    <div class="row">
+      <div class="card"><h2>Target by Asset Class</h2><div class="chartbox"><canvas id="cAsset"></canvas></div></div>
+      <div class="card"><h2>Target by Geography</h2><div class="chartbox"><canvas id="cGeo"></canvas></div></div>
+    </div>
+    <div class="card"><h2>Target vs Current Weight ${hasCurrent?"":"<span class='muted' style='font-weight:400'>(enter current weights in Edit to see drift)</span>"}</h2>
+      <div class="chartbox" style="height:${Math.max(220, m.holdings.length*34)}px"><canvas id="cDrift"></canvas></div>
+    </div>`;
+}
+
+function fundOf(t){
+  try { if (typeof FUNDDATA!=="undefined" && FUNDDATA && FUNDDATA.funds) return FUNDDATA.funds[t] || null; } catch(e){}
+  return null;
+}
+function holdingsHTML(m){
+  if (!m.holdings.length) return `<div class="card empty"><h3>No holdings</h3></div>`;
+  const a = getAssum();
+  const hasFD = (typeof FUNDDATA!=="undefined") && FUNDDATA;
+  const nv = (x,d=1,suf="%")=> (x===null||x===undefined) ? "<span class='muted'>&mdash;</span>" : (x<0?"<span style='color:var(--red)'>":"")+x.toFixed(d)+suf+(x<0?"</span>":"");
+  let rows = m.holdings.map(h=>{
+    let driftCell = "<span class='muted'>&mdash;</span>";
+    if (h.currentPct!==null && h.currentPct!==undefined && h.currentPct!=="") {
+      const d = h.currentPct - h.targetPct;
+      const breach = (h.bandPct||0) > 0 && Math.abs(d) > h.bandPct;
+      driftCell = `<span class="${breach?"drift-pos":"drift-ok"}">${d>0?"+":""}${d.toFixed(1)}%${breach?" &#9888;":""}</span>`;
+    }
+    const f = fundOf(h.ticker);
+    const stars = (f && f.stars) || h.starRating;
+    const exp = (f && f.exp!=null) ? f.exp : h.expenseRatio;
+    const sharpe3 = (f && f.r3!=null && f.sd3>0) ? (f.r3 - a.rf)/f.sd3 : null;
+    return `<tr>
+      <td><strong style="cursor:pointer;color:var(--accent);text-decoration:underline dotted" onclick="openFundDetail('${esc(h.ticker)}', state.models.find(x=>x.id==='${m.id}'))">${esc(h.ticker)}</strong></td>
+      <td>${esc(h.name||"")}${f&&f.cat?`<div class="muted" style="font-size:11px">${esc(f.cat)}</div>`:""}</td>
+      <td>${esc(h.assetClass||"")}<span class="muted">${h.subClass?" / "+esc(h.subClass):""}</span></td>
+      <td>${stars?`<span class="star">${"&#9733;".repeat(stars)}</span>`:"<span class='muted'>&mdash;</span>"}${f&&f.medalist?`<div class="muted" style="font-size:10.5px">${esc(f.medalist)}</div>`:""}</td>
+      <td class="num">${exp!=null&&exp!==""?fmt(exp,2)+"%":"&mdash;"}</td>
+      ${hasFD?`<td class="num">${nv(f&&f.r1)}</td><td class="num">${nv(f&&f.r3)}</td><td class="num">${nv(f&&f.r5)}</td><td class="num">${nv(f&&f.sd3)}</td><td class="num">${sharpe3!=null?(sharpe3<0?"<span style='color:var(--red)'>":"")+sharpe3.toFixed(2)+(sharpe3<0?"</span>":""):"<span class='muted'>&mdash;</span>"}</td><td class="num">${nv(f&&f.maxDD)}</td>`:""}
+      <td class="num">${fmt(h.targetPct)}%</td>
+      <td class="num">&plusmn;${fmt(h.bandPct,1)}%</td>
+      <td class="num">${h.currentPct!==null&&h.currentPct!==undefined&&h.currentPct!==""?fmt(h.currentPct)+"%":"&mdash;"}</td>
+      <td class="num">${driftCell}</td>
+    </tr>`;
+  }).join("");
+  const sum = m.holdings.reduce((a2,h)=>a2+(+h.targetPct||0),0);
+  const fdCols = hasFD ? `<th class="num">1Y</th><th class="num">3Y</th><th class="num">5Y</th><th class="num">3Y SD</th><th class="num">3Y Sharpe</th><th class="num">Max DD</th>` : "";
+  const pre = hasFD ? 11 : 5;
+  return `<div class="card" style="overflow:auto">
+    ${hasFD?`<div class="muted" style="font-size:11.5px;margin-bottom:8px">Fund data: Morningstar, as of ${esc(FUNDDATA.asof)}. Trailing returns annualized; 3Y Sharpe = (3Y return &minus; rf)/3Y SD.</div>`:""}
+    <table>
+    <thead><tr><th>Ticker</th><th>Name</th><th>Classification</th><th>Rating</th><th class="num">Exp.</th>${fdCols}<th class="num">Target</th><th class="num">Band</th><th class="num">Current</th><th class="num">Drift</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="${pre}" style="font-weight:700">Total</td><td class="num" style="font-weight:700;color:${Math.abs(sum-100)>0.5?"var(--red)":"inherit"}">${sum.toFixed(1)}%</td><td colspan="3"></td></tr></tfoot>
+  </table></div>`;
+}
+
+function flagsHTML(flags){
+  if (!flags.length) return `<div class="card empty"><h3>All clear</h3><p>No data quality flags for this model.</p></div>`;
+  const order = {HIGH:0, WARNING:1, INFO:2};
+  return `<div class="card">` + flags.sort((a,b)=>order[a.lvl]-order[b.lvl]).map(f=>`
+    <div class="flag ${f.lvl}">
+      <span class="lvl">${f.lvl} &middot; ${f.cat}</span>
+      <div>${esc(f.msg)}</div>
+      <div class="res">&rarr; ${esc(f.res)}</div>
+    </div>`).join("") + `</div>`;
+}
+
+/* ---------- Performance & Projections ---------- */
+function fmtPct(x,d=1){ return (x*100).toFixed(d)+"%"; }
+function fmtUSD(x){ return "$"+Math.round(x).toLocaleString("en-US"); }
+
+function perfHTML(m){
+  if (!m.holdings.length) return `<div class="card empty"><h3>No holdings</h3></div>`;
+  const a = getAssum();
+  const w = sleeveWeights(m);
+  const st = portStats(w, a);
+  const cov = covMatrix(a);
+  const wv = SLEEVES.map(s=>(w[s]||0)/100);
+  const mcr = SLEEVES.map((s,i)=> SLEEVES.reduce((acc,_,j)=>acc + wv[j]*cov[i][j], 0));
+  const totRisk = st.vol>0 ? wv.reduce((acc,x,i)=>acc + x*mcr[i], 0) : 0;
+  let rows = SLEEVES.filter(s=>w[s]>0.001).map(s=>{
+    const i = SLEEVES.indexOf(s);
+    const rc = st.vol>0 ? (wv[i]*mcr[i])/totRisk : 0;
+    return `<tr><td>${s}</td><td class="num">${w[s].toFixed(1)}%</td>
+      <td class="num">${a.mu[s].toFixed(1)}%</td><td class="num">${a.vol[s].toFixed(1)}%</td>
+      <td class="num">${(w[s]*a.mu[s]/100).toFixed(2)}%</td><td class="num">${(rc*100).toFixed(1)}%</td></tr>`;
+  }).join("");
+  return `
+    <div class="kpis">
+      <div class="kpi"><div class="v">${fmtPct(st.mu)}</div><div class="l">Expected Return (arith.)</div></div>
+      <div class="kpi"><div class="v">${fmtPct(st.geo)}</div><div class="l">Expected Return (geom.)</div></div>
+      <div class="kpi"><div class="v">${fmtPct(st.vol)}</div><div class="l">Expected Volatility</div></div>
+      <div class="kpi"><div class="v">${st.sharpe.toFixed(2)}</div><div class="l">Sharpe (rf ${a.rf.toFixed(1)}%)</div></div>
+    </div>
+    <div class="row">
+      <div class="card" style="flex:2;min-width:380px"><h2>Hypothetical Growth of $10,000 (10 yr, assumption-based)</h2>
+        <div class="chartbox" style="height:300px"><canvas id="cGrowth"></canvas></div>
+        <div class="muted" style="font-size:11.5px;margin-top:6px">Median path with &plusmn;1&sigma; lognormal band, from sleeve-level capital market assumptions (edit under the Assumptions tab). Not a forecast of actual results.</div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px"><h2>Sleeve Detail</h2>
+        <table><thead><tr><th>Sleeve</th><th class="num">Wt</th><th class="num">E[r]</th><th class="num">Vol</th><th class="num">Ret Contrib</th><th class="num">Risk Contrib</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      </div>
+    </div>
+    ${histSection(m)}`;
+}
+function getHist(m){
+  try { if (typeof ANALYTICS!=="undefined" && ANALYTICS && ANALYTICS.models && ANALYTICS.models[m.name]) return ANALYTICS.models[m.name]; } catch(e){}
+  return null;
+}
+function modelCalSeries(m){
+  if (typeof FUNDDATA==="undefined" || !FUNDDATA) return null;
+  const YEARS = ["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
+  const hs = m.holdings.filter(h=>(+h.targetPct||0)>0);
+  const tot = hs.reduce((a,h)=>a+h.targetPct,0);
+  if (!tot) return null;
+  const years=[], rets=[], covs=[];
+  YEARS.forEach(y=>{
+    let w=0, r=0;
+    hs.forEach(h=>{
+      const f = fundOf(h.ticker);
+      const v = f && f.calRet ? f.calRet[y] : null;
+      if (v!=null) { w += h.targetPct; r += h.targetPct*v; }
+    });
+    const cov = w/tot;
+    if (cov >= 0.6) { years.push(y); rets.push(r/w); covs.push(cov); }
+  });
+  if (years.length < 3) return null;
+  const growth=[10000]; rets.forEach(r=>growth.push(growth[growth.length-1]*(1+r/100)));
+  const n = rets.length;
+  const cum = growth[growth.length-1]/10000;
+  const annRet = (Math.pow(cum, 1/n)-1)*100;
+  const mean = rets.reduce((a,b)=>a+b,0)/n;
+  const sdAnn = Math.sqrt(rets.reduce((a,b)=>a+(b-mean)*(b-mean),0)/(n-1));
+  const worst = Math.min(...rets), best = Math.max(...rets);
+  const avgCov = covs.reduce((a,b)=>a+b,0)/covs.length;
+  return { years, rets, growth, annRet, sdAnn, best, worst, avgCov, n };
+}
+function histSection(m){
+  const h = getHist(m);
+  if (!h) {
+    const cs = modelCalSeries(m);
+    if (cs) return `<div class="card"><h2>Historical Performance <span class="muted" style="font-weight:400">(target-weighted calendar-year backtest, ${cs.years[0]}&ndash;${cs.years[cs.years.length-1]}, from Morningstar reports)</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="v">${cs.annRet.toFixed(1)}%</div><div class="l">Annualized Return (${cs.n} yrs)</div></div>
+        <div class="kpi"><div class="v">${cs.sdAnn.toFixed(1)}%</div><div class="l">SD of Annual Returns</div></div>
+        <div class="kpi"><div class="v" style="color:var(--red)">${cs.worst.toFixed(1)}%</div><div class="l">Worst Year</div></div>
+        <div class="kpi"><div class="v" style="color:var(--green)">${cs.best.toFixed(1)}%</div><div class="l">Best Year</div></div>
+        <div class="kpi"><div class="v">${fmtUSD(cs.growth[cs.growth.length-1])}</div><div class="l">Growth of $10k</div></div>
+      </div>
+      <div class="chartbox" style="height:280px"><canvas id="cCalHist"></canvas></div>
+      <div class="muted" style="font-size:11.5px;margin-top:6px">Backtest applies today's target weights to historical calendar-year fund returns (avg ${ (cs.avgCov*100).toFixed(0)}% of target weight covered; years with &lt;60% coverage omitted; newer funds enter when data begins). Hypothetical &mdash; does not reflect rebalancing timing, fees at the account level, or actual model history. For monthly-granularity analytics, provide a returns.csv.</div>
+    </div>`;
+    return `<div class="card"><h2>Historical Performance</h2>
+      <div class="muted">Requires fund return history &mdash; enable the Morningstar connector for this session, or drop a <code>returns.csv</code> (Date column + one column per ticker, monthly returns) into the project folder and ask Claude to refresh analytics.</div>
+    </div>`;
+  }
+  const tr = h.trailing || {};
+  const cells = ["1Y","3Y","5Y","Incept"].map(k=> tr[k]!=null ? `<div class="kpi"><div class="v">${(tr[k]*100).toFixed(1)}%</div><div class="l">${k==="Incept"?"Since "+(h.start||"start"):k+" (ann.)"}</div></div>` : "").join("");
+  return `<div class="card"><h2>Historical Performance <span class="muted" style="font-weight:400">(target-weighted, ${esc(h.start||"")} &ndash; ${esc(h.end||"")}${h.coverage!=null?", avg coverage "+(h.coverage*100).toFixed(0)+"%":""})</span></h2>
+    <div class="kpis">${cells}
+      <div class="kpi"><div class="v">${(h.annVol*100).toFixed(1)}%</div><div class="l">Realized Vol</div></div>
+      <div class="kpi"><div class="v">${h.sharpe!=null?h.sharpe.toFixed(2):"&mdash;"}</div><div class="l">Realized Sharpe</div></div>
+      <div class="kpi"><div class="v" style="color:var(--red)">${(h.maxDD*100).toFixed(1)}%</div><div class="l">Max Drawdown</div></div>
+    </div>
+    <div class="chartbox" style="height:260px"><canvas id="cGrowthHist"></canvas></div>
+  </div>`;
+}
+function bindPerf(m){
+  const elC = document.getElementById("cCalHist");
+  const cs = elC ? modelCalSeries(m) : null;
+  if (elC && cs) {
+    charts.push(new Chart(elC, {
+      data:{ labels: cs.years, datasets:[
+        { type:"bar", label:"Calendar-year return %", data:cs.rets, backgroundColor:cs.rets.map(r=>r<0?"#b3261e":"#1f4e79"), yAxisID:"y" },
+        { type:"line", label:"Growth of $10k", data:cs.growth.slice(1), borderColor:"#c9a227", borderWidth:2.5, pointRadius:2, tension:.15, yAxisID:"y2" }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
+        plugins:{ tooltip:{callbacks:{label:c=> c.dataset.type==="line" ? ` ${fmtUSD(c.parsed.y)}` : ` ${c.parsed.y.toFixed(1)}%`}} },
+        scales:{ y:{ position:"left", ticks:{callback:v=>v+"%"} }, y2:{ position:"right", grid:{drawOnChartArea:false}, ticks:{callback:v=>"$"+(v/1000).toFixed(0)+"k"} } } }
+    }));
+  }
+  const hist = getHist(m);
+  const elH = document.getElementById("cGrowthHist");
+  if (hist && elH && Array.isArray(hist.growth10k)) {
+    charts.push(new Chart(elH, { type:"line",
+      data:{ labels: hist.dates||hist.growth10k.map((_,i)=>i), datasets:[
+        { label:"Growth of $10k (realized)", data:hist.growth10k, borderColor:"#1e7e44", borderWidth:2, pointRadius:0, fill:false, tension:.15 } ]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmtUSD(c.parsed.y)}`}} },
+        scales:{ y:{ ticks:{callback:v=>"$"+(v/1000).toFixed(0)+"k"} }, x:{ ticks:{maxTicksLimit:10} } } }
+    }));
+  }
+  const el = document.getElementById("cGrowth"); if (!el) return;
+  const a = getAssum();
+  const st = portStats(sleeveWeights(m), a);
+  const yrs = 10, pts = 121;
+  const labels = [], med = [], up = [], dn = [];
+  const lnG = Math.log(1+st.geo);
+  for (let k=0;k<pts;k++){
+    const t = k/12;
+    labels.push(k%12===0 ? "Yr "+(k/12) : "");
+    const m0 = 10000*Math.exp(lnG*t), s = st.vol*Math.sqrt(t);
+    med.push(m0); up.push(m0*Math.exp(s)); dn.push(m0*Math.exp(-s));
+  }
+  charts.push(new Chart(el, { type:"line",
+    data:{ labels, datasets:[
+      { label:"-1σ", data:dn, borderColor:"rgba(31,78,121,.25)", pointRadius:0, fill:false, tension:.2 },
+      { label:"+1σ", data:up, borderColor:"rgba(31,78,121,.25)", backgroundColor:"rgba(31,78,121,.08)", pointRadius:0, fill:"-1", tension:.2 },
+      { label:"Median", data:med, borderColor:"#1f4e79", borderWidth:2.5, pointRadius:0, fill:false, tension:.2 }
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmtUSD(c.parsed.y)}`}} },
+      scales:{ y:{ ticks:{callback:v=>"$"+(v/1000).toFixed(0)+"k"} }, x:{ ticks:{autoSkip:false, maxRotation:0, callback:(v,i)=>labels[i]||null} } } }
+  }));
+}
+
+/* ---------- What-If Lab ---------- */
+function getWhatif(m){
+  state.whatif = state.whatif || {};
+  if (!state.whatif[m.id]) state.whatif[m.id] = { ...sleeveWeights(m) };
+  return state.whatif[m.id];
+}
+function whatifHTML(m){
+  if (!m.holdings.length) return `<div class="card empty"><h3>No holdings</h3></div>`;
+  const a = getAssum();
+  const cur = sleeveWeights(m);
+  const wf = getWhatif(m);
+  const stC = portStats(cur, a), stW = portStats(wf, a);
+  const tot = SLEEVES.reduce((acc,s)=>acc+(wf[s]||0),0);
+  const rows = SLEEVES.map(s=>{
+    if ((cur[s]||0)<=0.001 && (wf[s]||0)<=0.001) return "";
+    return `<tr><td>${s}</td>
+      <td class="num">${(cur[s]||0).toFixed(1)}%</td>
+      <td class="num"><input type="number" step="0.5" min="0" max="100" class="wf-in" data-sleeve="${s}" value="${(wf[s]||0).toFixed(1)}" style="width:70px"></td>
+      <td class="num ${Math.abs((wf[s]||0)-(cur[s]||0))>0.05?"drift-pos":""}">${((wf[s]||0)-(cur[s]||0)>=0?"+":"")+((wf[s]||0)-(cur[s]||0)).toFixed(1)}%</td></tr>`;
+  }).join("");
+  const d = (x,y,f)=>{ const v=y-x; const c=v>0?"var(--green)":v<0?"var(--red)":"var(--muted)"; return `<span style="color:${c}">${v>=0?"+":""}${f(v)}</span>`; };
+  return `
+    <div class="row">
+      <div class="card" style="flex:1;min-width:330px"><h2>Sleeve Weights <span class="muted" style="font-weight:400">(vehicle mix held constant within each sleeve)</span></h2>
+        <table><thead><tr><th>Sleeve</th><th class="num">Model</th><th class="num">What-If</th><th class="num">&Delta;</th></tr></thead><tbody>${rows}</tbody></table>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:12px">Total: <strong style="color:${Math.abs(tot-100)>0.5?"var(--red)":"var(--green)"}">${tot.toFixed(1)}%</strong></span>
+          <div class="spacer"></div>
+          <button class="sm" id="wfNorm">Normalize to 100</button>
+          <button class="sm" id="wfMaxSharpe">Max Sharpe</button>
+          <button class="sm" id="wfMinVol">Min Vol</button>
+          <button class="sm" id="wfReset">Reset</button>
+        </div>
+        <table style="margin-top:14px"><thead><tr><th></th><th class="num">Model</th><th class="num">What-If</th><th class="num">&Delta;</th></tr></thead><tbody>
+          <tr><td>Expected Return (arith.)</td><td class="num">${fmtPct(stC.mu)}</td><td class="num"><strong>${fmtPct(stW.mu)}</strong></td><td class="num">${d(stC.mu,stW.mu,v=>fmtPct(v,2))}</td></tr>
+          <tr><td>Expected Return (geom.)</td><td class="num">${fmtPct(stC.geo)}</td><td class="num"><strong>${fmtPct(stW.geo)}</strong></td><td class="num">${d(stC.geo,stW.geo,v=>fmtPct(v,2))}</td></tr>
+          <tr><td>Expected Volatility</td><td class="num">${fmtPct(stC.vol)}</td><td class="num"><strong>${fmtPct(stW.vol)}</strong></td><td class="num">${d(stC.vol,stW.vol,v=>fmtPct(v,2))}</td></tr>
+          <tr><td>Sharpe Ratio</td><td class="num">${stC.sharpe.toFixed(2)}</td><td class="num"><strong>${stW.sharpe.toFixed(2)}</strong></td><td class="num">${d(stC.sharpe,stW.sharpe,v=>v.toFixed(2))}</td></tr>
+        </tbody></table>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="primary sm" id="wfSaveModel">Save what-if as new model</button>
+        </div>
+      </div>
+      <div class="card" style="flex:1.4;min-width:380px"><h2>Efficient Frontier <span class="muted" style="font-weight:400">(sleeves with nonzero weight)</span></h2>
+        <div class="chartbox" style="height:380px"><canvas id="cFrontier"></canvas></div>
+        <div class="muted" style="font-size:11.5px;margin-top:6px">Cloud: random sleeve-weight portfolios under current assumptions. Markers: model, what-if, max-Sharpe and min-vol portfolios.</div>
+      </div>
+    </div>`;
+}
+function bindWhatif(m){
+  const a = getAssum();
+  const wf = getWhatif(m);
+  document.querySelectorAll(".wf-in").forEach(inp=>{
+    inp.onchange = ()=>{ wf[inp.dataset.sleeve] = +inp.value||0; save(); render(); };
+  });
+  const setAll = (w)=>{ SLEEVES.forEach(s=>wf[s] = +(w[s]||0).toFixed(1)); save(); render(); };
+  const active = SLEEVES.filter(s=>(sleeveWeights(m)[s]||0)>0.001 || (wf[s]||0)>0.001);
+  const onBtn = (id,fn)=>{ const b=document.getElementById(id); if(b) b.onclick=fn; };
+  onBtn("wfNorm", ()=>{ const t = SLEEVES.reduce((acc,s)=>acc+(wf[s]||0),0); if(t>0){ SLEEVES.forEach(s=>wf[s]=(wf[s]||0)/t*100); save(); render(); } });
+  onBtn("wfReset", ()=>setAll(sleeveWeights(m)));
+  onBtn("wfMaxSharpe", ()=>{ const pts = sampleFrontier(active, a, 8000); setAll(bestOf(pts, p=>p.sharpe).w); });
+  onBtn("wfMinVol", ()=>{ const pts = sampleFrontier(active, a, 8000); setAll(bestOf(pts, p=>-p.vol).w); });
+  onBtn("wfSaveModel", ()=>{
+    const nm = m.name + " (What-If " + new Date().toISOString().slice(5,16).replace("T"," ") + ")";
+    const cur = sleeveWeights(m);
+    const holdings = [];
+    SLEEVES.forEach(s=>{
+      const hs = m.holdings.filter(h=>sleeveOf(h)===s && (+h.targetPct||0)>0);
+      const curW = cur[s]||0, newW = wf[s]||0;
+      if (newW<=0.001) return;
+      if (!hs.length || curW<=0.001) { holdings.push({ticker:"TBD",name:`${s} — select vehicle(s)`,assetClass:"",subClass:s,geography:"US",targetPct:+newW.toFixed(2),bandPct:+(newW*0.2).toFixed(2),currentPct:null,starRating:null,expenseRatio:null,lastRefreshed:null}); return; }
+      hs.forEach(h=>holdings.push({...h, targetPct:+(h.targetPct*newW/curW).toFixed(2), bandPct:+(h.bandPct*newW/curW).toFixed(2), currentPct:null}));
+    });
+    const model = { id:uid(), name:nm, benchmark:m.benchmark, holdings, createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+    state.models.push(model); save();
+    route = {view:"model", modelId:model.id, tab:"alloc"}; render();
+  });
+  const el = document.getElementById("cFrontier"); if (!el) return;
+  const pts = sampleFrontier(active, a, 2500);
+  const maxS = bestOf(pts, p=>p.sharpe), minV = bestOf(pts, p=>-p.vol);
+  const stC = portStats(sleeveWeights(m), a), stW = portStats(wf, a);
+  const P = (s)=>({x:+(s.vol*100).toFixed(2), y:+(s.mu*100).toFixed(2)});
+  charts.push(new Chart(el, { type:"scatter",
+    data:{ datasets:[
+      { label:"Random portfolios", data:pts.map(P), backgroundColor:"rgba(120,130,145,.25)", pointRadius:2 },
+      { label:"Max Sharpe", data:[P(maxS)], backgroundColor:"#1e7e44", pointRadius:7, pointStyle:"triangle" },
+      { label:"Min Vol", data:[P(minV)], backgroundColor:"#8a5fa0", pointRadius:7, pointStyle:"rect" },
+      { label:"Model", data:[P(stC)], backgroundColor:"#1f4e79", pointRadius:8 },
+      { label:"What-If", data:[P(stW)], backgroundColor:"#c9a227", pointRadius:8 }
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      scales:{ x:{ title:{display:true,text:"Expected Volatility %"} }, y:{ title:{display:true,text:"Expected Return %"} } },
+      plugins:{ tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(2)}% @ ${c.parsed.x.toFixed(2)}% vol`}} } }
+  }));
+}
+
+/* ---------- Exposures (look-through, position + portfolio level) ---------- */
+const SECTOR_LABELS = {technology:"Technology",financialServices:"Financial Svcs",healthcare:"Healthcare",consumerCyclical:"Consumer Cycl",industrials:"Industrials",communication:"Communication",consumerDefensive:"Consumer Def",energy:"Energy",basicMaterials:"Basic Materials",realEstate:"Real Estate",utilities:"Utilities"};
+const REGION_LABELS = {northAmerica:"North America",latinAmerica:"Latin America",uk:"United Kingdom",europeDev:"Europe Dev",europeEmrg:"Europe Emrg",africaME:"Africa/Mid East",japan:"Japan",australasia:"Australasia",asiaDev:"Asia Dev",asiaEmrg:"Asia Emrg"};
+const MCAP_LABELS = {giant:"Giant",large:"Large",mid:"Mid",small:"Small",micro:"Micro"};
+const ALLOC_LABELS = {eq:"Equity",fi:"Fixed Income",cash:"Cash",other:"Other",pref:"Preferred",conv:"Convertible"};
+const CQ_LABELS = {aaa:"AAA",aa:"AA",a:"A",bbb:"BBB",bb:"BB",b:"B",belowB:"Below B",nr:"Not Rated"};
+
+function modelWeights(m){
+  const w={}; m.holdings.forEach(h=>{ if((+h.targetPct||0)>0) w[h.ticker]=(w[h.ticker]||0)+h.targetPct; });
+  return w;
+}
+function whatifWeights(m){
+  const wf = state.whatif && state.whatif[m.id]; if (!wf) return null;
+  const cur = sleeveWeights(m); const w={};
+  m.holdings.forEach(h=>{
+    if ((+h.targetPct||0)<=0) return;
+    const s = sleeveOf(h), c = cur[s]||0, n = wf[s]||0;
+    if (c>0) w[h.ticker]=(w[h.ticker]||0)+h.targetPct*n/c;
+  });
+  return w;
+}
+/* weighted look-through over funds reporting `field`; subFrac scales by sleeve of the fund (e.g. equity portion) */
+function aggExposure(weights, field, subFracKey){
+  const acc={}; let eff=0, cov=0, tot=0;
+  Object.entries(weights).forEach(([t,wp])=>{
+    tot += wp;
+    const f = fundOf(t); const data = f && f[field];
+    if (!data) return;
+    let sw = 1;
+    if (subFracKey && f.alloc && f.alloc[subFracKey]!=null) sw = f.alloc[subFracKey]/100;
+    const e = wp*sw;
+    if (e<=0) return;
+    cov += wp; eff += e;
+    Object.entries(data).forEach(([k,v])=>{ if (typeof v==="number") acc[k]=(acc[k]||0)+e*v; });
+  });
+  if (!eff) return null;
+  Object.keys(acc).forEach(k=>acc[k]/=eff);
+  return { vals:acc, cov: tot>0 ? cov/tot : 0 };
+}
+function aggAlloc(weights){
+  const acc={}; let tot=0, cov=0;
+  Object.entries(weights).forEach(([t,wp])=>{
+    tot+=wp; const f=fundOf(t);
+    if (f && f.alloc) { cov+=wp; Object.entries(f.alloc).forEach(([k,v])=>{ if(v!=null) acc[k]=(acc[k]||0)+wp*v; }); }
+    else if (t==="CASH") { cov+=wp; acc.cash=(acc.cash||0)+wp*100; }
+  });
+  if (!cov) return null;
+  Object.keys(acc).forEach(k=>acc[k]/=cov);
+  return { vals:acc, cov:tot>0?cov/tot:0 };
+}
+function aggFi(weights){
+  let dur=0, durW=0; const cq={}; let cqW=0;
+  Object.entries(weights).forEach(([t,wp])=>{
+    const f=fundOf(t); if (!f || !f.fi) return;
+    const fiFrac = (f.alloc && f.alloc.fi!=null) ? f.alloc.fi/100 : 1;
+    const e = wp*fiFrac; if (e<=0) return;
+    if (f.fi.duration!=null) { dur += e*f.fi.duration; durW += e; }
+    if (f.fi.creditQuality) { cqW += e; Object.entries(f.fi.creditQuality).forEach(([k,v])=>{ if(v!=null) cq[k]=(cq[k]||0)+e*v; }); }
+  });
+  if (cqW) Object.keys(cq).forEach(k=>cq[k]/=cqW);
+  return { duration: durW>0 ? dur/durW : null, creditQuality: cqW? cq : null };
+}
+function expRows(labels, cur, wf, dec=1){
+  return Object.entries(labels).map(([k,l])=>{
+    const c = cur && cur.vals[k]!=null ? cur.vals[k] : null;
+    const w = wf && wf.vals && wf.vals[k]!=null ? wf.vals[k] : null;
+    if (c==null && w==null) return "";
+    const d = (c!=null&&w!=null) ? w-c : null;
+    return `<tr><td>${l}</td><td class="num">${c!=null?c.toFixed(dec)+"%":"&mdash;"}</td>
+      ${wf?`<td class="num">${w!=null?w.toFixed(dec)+"%":"&mdash;"}</td><td class="num ${d!=null&&Math.abs(d)>0.5?"drift-pos":""}">${d!=null?(d>=0?"+":"")+d.toFixed(1)+"%":"&mdash;"}</td>`:""}</tr>`;
+  }).join("");
+}
+function exposuresHTML(m){
+  if (typeof FUNDDATA==="undefined" || !FUNDDATA) return `<div class="card empty"><h3>Fund data required</h3></div>`;
+  if (!m.holdings.length) return `<div class="card empty"><h3>No holdings</h3></div>`;
+  const wT = modelWeights(m);
+  const wW0 = whatifWeights(m);
+  // only show what-if compare if it differs materially from target
+  const differs = wW0 && Object.keys({...wT,...wW0}).some(t=>Math.abs((wT[t]||0)-(wW0[t]||0))>0.05);
+  const wW = differs ? wW0 : null;
+  const A = aggAlloc(wT),  Aw = wW?aggAlloc(wW):null;
+  const S = aggExposure(wT,"sectors","eq"), Sw = wW?aggExposure(wW,"sectors","eq"):null;
+  const R = aggExposure(wT,"regions",null), Rw = wW?aggExposure(wW,"regions",null):null;
+  const C = aggExposure(wT,"mcap","eq"), Cw = wW?aggExposure(wW,"mcap","eq"):null;
+  const V = aggExposure(wT,"ratios","eq"), Vw = wW?aggExposure(wW,"ratios","eq"):null;
+  const F = aggFi(wT), Fw = wW?aggFi(wW):null;
+  const head = wW ? `<tr><th></th><th class="num">Target</th><th class="num">What-If</th><th class="num">&Delta;</th></tr>` : `<tr><th></th><th class="num">Target</th></tr>`;
+  const ratioRow = (l,c,w,dec=1)=>{
+    if (c==null && w==null) return "";
+    const d = (c!=null&&w!=null)?w-c:null;
+    return `<tr><td>${l}</td><td class="num">${c!=null?c.toFixed(dec):"&mdash;"}</td>${wW?`<td class="num">${w!=null?w.toFixed(dec):"&mdash;"}</td><td class="num">${d!=null?(d>=0?"+":"")+d.toFixed(2):"&mdash;"}</td>`:""}</tr>`;
+  };
+  const g = (o,k)=> o&&o.vals&&o.vals[k]!=null?o.vals[k]:null;
+  return `
+    ${wW?`<div class="notice">Comparing <strong>target weights</strong> vs your current <strong>What-If Lab</strong> sleeve scenario (vehicle mix held constant within sleeves).</div>`:`<div class="muted" style="font-size:12px;margin-bottom:10px">Set up a scenario in the What-If Lab to see side-by-side exposure impact here.</div>`}
+    <div class="row">
+      <div class="card" style="flex:1;min-width:260px"><h2>Asset Allocation <span class="muted" style="font-weight:400">(look-through)</span></h2>
+        <table><thead>${head}</thead><tbody>${expRows(ALLOC_LABELS, A, Aw)}</tbody></table>
+        <div class="muted" style="font-size:11px;margin-top:6px">${A?(A.cov*100).toFixed(0):0}% of target weight covered by report data.</div>
+      </div>
+      <div class="card" style="flex:1;min-width:260px"><h2>Equity Market Cap</h2>
+        <table><thead>${head}</thead><tbody>${expRows(MCAP_LABELS, C, Cw)}</tbody></table>
+      </div>
+      <div class="card" style="flex:1;min-width:260px"><h2>Portfolio Ratios &amp; FI</h2>
+        <table><thead>${head}</thead><tbody>
+          ${ratioRow("P/E", g(V,"pe"), Vw?g(Vw,"pe"):null)}
+          ${ratioRow("P/B", g(V,"pb"), Vw?g(Vw,"pb"):null)}
+          ${ratioRow("P/Sales", g(V,"ps"), Vw?g(Vw,"ps"):null)}
+          ${ratioRow("P/Cash Flow", g(V,"pcf"), Vw?g(Vw,"pcf"):null)}
+          ${ratioRow("Equity Div Yield %", g(V,"divYld"), Vw?g(Vw,"divYld"):null)}
+          ${ratioRow("FI Eff. Duration (yrs)", F?F.duration:null, Fw?Fw.duration:null)}
+        </tbody></table>
+      </div>
+    </div>
+    <div class="row">
+      <div class="card" style="flex:1.2;min-width:340px"><h2>Equity Sector Weightings <span class="muted" style="font-weight:400">(% of equity)</span></h2>
+        <div class="chartbox" style="height:330px"><canvas id="cExpSect"></canvas></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px"><h2>World Regions</h2>
+        <table><thead>${head}</thead><tbody>${expRows(REGION_LABELS, R, Rw)}</tbody></table>
+      </div>
+      ${F&&F.creditQuality?`<div class="card" style="flex:.8;min-width:240px"><h2>FI Credit Quality <span class="muted" style="font-weight:400">(% of FI)</span></h2>
+        <table><thead>${head}</thead><tbody>${expRows(CQ_LABELS, {vals:F.creditQuality}, Fw&&Fw.creditQuality?{vals:Fw.creditQuality}:null)}</tbody></table>
+      </div>`:""}
+    </div>
+    <div class="muted" style="font-size:11.5px">Source: Morningstar Managed Investment Reports (portfolio data as of report dates, Apr&ndash;May 2026). Sector/cap/ratio aggregates weight each fund by target weight &times; its equity allocation; regions by total weight; FI metrics by fixed-income allocation. Funds without report data are excluded from the affected aggregate.</div>`;
+}
+function bindExposures(m){
+  const el = document.getElementById("cExpSect"); if (!el) return;
+  const wT = modelWeights(m), wW0 = whatifWeights(m);
+  const differs = wW0 && Object.keys({...wT,...wW0}).some(t=>Math.abs((wT[t]||0)-(wW0[t]||0))>0.05);
+  const S = aggExposure(wT,"sectors","eq"), Sw = differs?aggExposure(wW0,"sectors","eq"):null;
+  if (!S) return;
+  const keys = Object.keys(SECTOR_LABELS).filter(k=>S.vals[k]!=null);
+  keys.sort((a,b)=>S.vals[b]-S.vals[a]);
+  const ds = [{ label:"Target", data:keys.map(k=>+S.vals[k].toFixed(2)), backgroundColor:"#1f4e79" }];
+  if (Sw) ds.push({ label:"What-If", data:keys.map(k=>Sw.vals[k]!=null?+Sw.vals[k].toFixed(2):null), backgroundColor:"#c9a227" });
+  charts.push(new Chart(el, { type:"bar",
+    data:{ labels:keys.map(k=>SECTOR_LABELS[k]), datasets:ds },
+    options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{ x:{ ticks:{callback:v=>v+"%"} } },
+      plugins:{ tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.x?.toFixed(1)}%`}} } }
+  }));
+}
+
+/* ---------- Fund detail dialog (position level) ---------- */
+function fundDetailHTML(t, h){
+  const f = fundOf(t);
+  if (!f) return `<p class="muted">No report data for ${esc(t)}.</p>`;
+  const bar = (v,max=60)=> v!=null?`<div style="display:inline-block;height:8px;width:${Math.min(100,Math.max(0,v/max*100))}%;min-width:2px;background:var(--accent);border-radius:3px"></div>`:"";
+  const line = (l,v,suf="")=> v!=null?`<tr><td>${l}</td><td class="num">${typeof v==="number"?v.toFixed(2):esc(String(v))}${suf}</td></tr>`:"";
+  const dist = (labels, obj, max)=> obj? Object.entries(labels).filter(([k])=>obj[k]!=null).map(([k,l])=>
+    `<tr><td>${l}</td><td class="num">${obj[k].toFixed(1)}%</td><td style="width:45%">${bar(obj[k],max)}</td></tr>`).join("") : "";
+  const cal = f.calRet ? Object.entries(f.calRet).filter(([y])=>y!=="ytd").map(([y,v])=>`<span style="display:inline-block;margin:1px 6px 1px 0;font-size:11px"><span class="muted">${y}</span> <strong style="color:${v<0?"var(--red)":"var(--green)"}">${v>0?"+":""}${v.toFixed(1)}</strong></span>`).join("") : "";
+  const isCash = (f.cat&&/money\s*market/i.test(f.cat)) || (f.alloc && (f.alloc.cash||0)>=95);
+  const isFI = !isCash && ((f.alloc && (f.alloc.fi||0) > (f.alloc.eq||0)) || (!f.sectors && !!f.fi));
+  const naEq = `<div class="muted" style="font-size:11.5px;margin-top:4px;line-height:1.45">Equity sectors, market cap &amp; valuation ratios: <strong>N/A</strong> &mdash; ${isCash?"cash / money-market":"fixed-income"} fund (no equity exposure).</div>`;
+  const fiPending = `<div class="muted" style="font-size:11.5px;margin-top:8px;line-height:1.45"><strong>Fixed-income breakdown</strong> (duration / maturity / credit quality): not yet loaded for this fund &mdash; pending Managed Investment Report.</div>`;
+  return `
+    <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+      <h2 style="font-size:15px">${esc(h?.name||f.cat||t)} <span class="muted">${esc(t)}</span></h2>
+      ${f.medalist?`<span class="badge q-green">${esc(f.medalist)}</span>`:""}
+      ${f.stars?`<span class="star">${"&#9733;".repeat(f.stars)}</span>`:""}
+      <span class="muted" style="font-size:12px">${esc(f.cat||"")}</span>
+    </div>
+    ${f.note?`<div class="notice" style="font-size:11.5px;margin-top:8px">${esc(f.note)}</div>`:""}
+    <div class="row" style="margin-top:10px">
+      <div style="flex:1;min-width:210px"><h2 style="font-size:12px">Performance &amp; Risk</h2><table style="font-size:12.5px">
+        ${line("Expense %", f.exp)}${line("12-mo Yield %", f.yld)}${line("1Y Return %", f.r1)}${line("3Y Return %", f.r3)}${line("5Y Return %", f.r5)}${line("10Y Return %", f.r10)}
+        ${line("3Y Std Dev %", f.sd3)}${line("3Y Sharpe", f.sh3m)}${line("3Y Alpha", f.a3)}${line("3Y Beta", f.b3)}
+        ${line("Up Capture %", f.upCap)}${line("Down Capture %", f.downCap)}${line("Max Drawdown %", f.maxDD)}${line("3Y Cat Rank (pctile)", f.rank3)}
+      </table></div>
+      <div style="flex:1;min-width:210px">
+        ${f.sectors?`<h2 style="font-size:12px">Sectors (% equity)</h2><table style="font-size:12px">${dist(SECTOR_LABELS,f.sectors,40)}</table>`:""}
+        ${f.fi?`<h2 style="font-size:12px;margin-top:8px">Fixed Income</h2><table style="font-size:12px">${line("Eff. Duration (yrs)",f.fi.duration)}${line("Eff. Maturity (yrs)",f.fi.maturity)}${f.fi.creditQuality?dist(CQ_LABELS,f.fi.creditQuality,60):""}</table>`:""}
+        ${(!f.sectors && isFI && !f.fi)?fiPending:""}
+      </div>
+      <div style="flex:1;min-width:210px">
+        ${f.regions?`<h2 style="font-size:12px">Regions</h2><table style="font-size:12px">${dist(REGION_LABELS,f.regions,100)}</table>`:""}
+        ${f.mcap?`<h2 style="font-size:12px;margin-top:8px">Market Cap</h2><table style="font-size:12px">${dist(MCAP_LABELS,f.mcap,60)}</table>`:""}
+        ${f.ratios?`<h2 style="font-size:12px;margin-top:8px">Ratios</h2><table style="font-size:12px">${line("P/E",f.ratios.pe)}${line("P/B",f.ratios.pb)}${line("P/Sales",f.ratios.ps)}${line("P/Cash Flow",f.ratios.pcf)}${line("Div Yield %",f.ratios.divYld)}</table>`:""}
+        ${!f.sectors?naEq:""}
+      </div>
+    </div>
+    ${cal?`<h2 style="font-size:12px;margin-top:8px">Calendar-Year Returns %</h2><div>${cal}</div>`:""}
+    <div style="text-align:right;margin-top:12px"><button class="sm" onclick="document.getElementById('dlgFund').close()">Close</button></div>`;
+}
+function openFundDetail(t, m){
+  let dlg = document.getElementById("dlgFund");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "dlgFund"; dlg.style.maxWidth = "860px";
+    document.body.appendChild(dlg);
+  }
+  const h = m ? m.holdings.find(x=>x.ticker===t) : null;
+  dlg.innerHTML = fundDetailHTML(t, h);
+  dlg.showModal();
+}
+window.openFundDetail = openFundDetail;
+
+/* ---------- Sleeve Optimizer (intra-sleeve vehicle weights) ---------- */
+const SLEEVE_OBJECTIVES = [
+  ["sharpe","Max 3Y Sharpe"], ["return","Max 3Y Return"], ["minvar","Min Variance"],
+  ["income","Max Income (12-mo yield)"], ["expense","Min Expense"]
+];
+function getSleeveOptCfg(m){
+  state.sleeveOpt = state.sleeveOpt || {};
+  if (!state.sleeveOpt[m.id]) {
+    const first = SLEEVES.find(s=>m.holdings.filter(h=>sleeveOf(h)===s).length>=2) || SLEEVES[0];
+    state.sleeveOpt[m.id] = { sleeve:first, objective:"sharpe", cap:100, rho:0.85 };
+  }
+  return state.sleeveOpt[m.id];
+}
+function sleeveFunds(m, sleeve){
+  // all sleeve holdings (incl. 0% targets) with fund data merged
+  return m.holdings.filter(h=>sleeveOf(h)===sleeve).map(h=>({ h, f: fundOf(h.ticker) }));
+}
+function metricFor(obj){
+  return { sharpe:["r3","sd3"], return:["r3"], minvar:["sd3"], income:["yld"], expense:["exp"] }[obj];
+}
+function corrOf(t1, t2, fallback){
+  try {
+    if (typeof FUNDDATA!=="undefined" && FUNDDATA && FUNDDATA.corr) {
+      const v = FUNDDATA.corr[t1+"|"+t2] ?? FUNDDATA.corr[t2+"|"+t1];
+      if (v!=null) return v;
+    }
+  } catch(e){}
+  return fallback;
+}
+function sleeveStats(ws, funds, rho, rf){
+  // ws: weights (fractions summing 1) aligned to funds[]
+  const g = (f,k)=> (f && f[k]!=null) ? f[k] : null;
+  const wsum = (k)=> funds.reduce((acc,x,i)=> acc + ws[i]*(g(x.f,k)??0), 0);
+  let varp = 0;
+  for (let i=0;i<funds.length;i++) for (let j=0;j<funds.length;j++){
+    const si = g(funds[i].f,"sd3"), sj = g(funds[j].f,"sd3");
+    if (si==null||sj==null) continue;
+    const c = i===j ? 1 : corrOf(funds[i].h.ticker, funds[j].h.ticker, rho);
+    varp += ws[i]*ws[j]*c*si*sj;
+  }
+  const vol = Math.sqrt(Math.max(varp,0));
+  const r = wsum("r3");
+  return { r, vol, sharpe: vol>0 ? (r-rf)/vol : null, yld: wsum("yld"), exp: wsum("exp") };
+}
+function optimizeSleeve(funds, obj, capPct, rho, rf){
+  const need = metricFor(obj);
+  const ok = funds.map(x=> need.every(k=> x.f && x.f[k]!=null));
+  const idx = funds.map((_,i)=>i).filter(i=>ok[i]);
+  if (idx.length < 1) return null;
+  const cap = Math.max(capPct/100, 1/idx.length + 1e-9);
+  let w = new Array(funds.length).fill(0);
+  if (obj==="return" || obj==="income" || obj==="expense") {
+    const key = need[0];
+    const sorted = [...idx].sort((a,b)=> obj==="expense"
+      ? (funds[a].f[key]-funds[b].f[key]) : (funds[b].f[key]-funds[a].f[key]));
+    let rem = 1;
+    for (const i of sorted){ const x = Math.min(cap, rem); w[i]=x; rem-=x; if (rem<=1e-9) break; }
+    if (rem>1e-9) sorted.forEach(i=> w[i]+=rem/sorted.length);
+  } else {
+    let best = null, bestVal = -Infinity;
+    for (let k=0;k<6000;k++){
+      const e = idx.map(()=>-Math.log(Math.random()));
+      let s = e.reduce((a,b)=>a+b,0);
+      let ws = e.map(x=>x/s);
+      for (let it=0; it<4; it++){ // cap clip + renormalize
+        let excess = 0, free = 0;
+        ws = ws.map(x=>{ if (x>cap){ excess += x-cap; return cap; } free += x; return x; });
+        if (excess<=1e-9) break;
+        ws = ws.map(x=> x<cap-1e-12 ? x + excess*(x/Math.max(free,1e-9)) : x);
+      }
+      const full = new Array(funds.length).fill(0);
+      idx.forEach((fi,j)=> full[fi]=ws[j]);
+      const st = sleeveStats(full, funds, rho, rf);
+      const val = obj==="sharpe" ? (st.sharpe??-Infinity) : -st.vol;
+      if (val>bestVal){ bestVal=val; best=full; }
+    }
+    w = best;
+  }
+  return { w, excluded: funds.map((x,i)=>!ok[i] ? x.h.ticker : null).filter(Boolean) };
+}
+function sleeveOptHTML(m){
+  if (typeof FUNDDATA==="undefined" || !FUNDDATA) return `<div class="card empty"><h3>Fund data required</h3><p>Refresh Morningstar fund data to use the sleeve optimizer.</p></div>`;
+  const a = getAssum();
+  const cfg = getSleeveOptCfg(m);
+  const sleevesAvail = SLEEVES.filter(s=>m.holdings.filter(h=>sleeveOf(h)===s).length>=2);
+  if (!sleevesAvail.length) return `<div class="card empty"><h3>No multi-fund sleeves</h3><p>This model has no sleeve with 2+ holdings to optimize between.</p></div>`;
+  if (!sleevesAvail.includes(cfg.sleeve)) cfg.sleeve = sleevesAvail[0];
+  const funds = sleeveFunds(m, cfg.sleeve);
+  const tot = funds.reduce((acc,x)=>acc+(+x.h.targetPct||0),0);
+  const curW = funds.map(x=> tot>0 ? (+x.h.targetPct||0)/tot : 1/funds.length);
+  const res = optimizeSleeve(funds, cfg.objective, cfg.cap, cfg.rho, a.rf);
+  const optW = res ? res.w : null;
+  const stC = sleeveStats(curW, funds, cfg.rho, a.rf);
+  const stO = optW ? sleeveStats(optW, funds, cfg.rho, a.rf) : null;
+  const nv2 = (x,d=2)=> x==null ? "&mdash;" : x.toFixed(d);
+  const rows = funds.map((x,i)=>{
+    const f = x.f || {};
+    const dw = optW ? (optW[i]-curW[i])*100 : null;
+    return `<tr>
+      <td><strong>${esc(x.h.ticker)}</strong> <span class="muted">${esc((x.h.name||"").slice(0,28))}</span></td>
+      <td class="num">${nv2(f.r3,1)}</td><td class="num">${nv2(f.sd3,1)}</td>
+      <td class="num">${nv2(f.yld,2)}</td><td class="num">${nv2(f.exp,2)}</td>
+      <td class="num">${(curW[i]*100).toFixed(1)}%</td>
+      <td class="num" style="font-weight:600">${optW?(optW[i]*100).toFixed(1)+"%":"&mdash;"}</td>
+      <td class="num ${dw!=null&&Math.abs(dw)>0.5?"drift-pos":""}">${dw!=null?(dw>=0?"+":"")+dw.toFixed(1)+"%":"&mdash;"}</td>
+    </tr>`;
+  }).join("");
+  const cmp = (lbl, c, o, d=2, suf="")=>`<tr><td>${lbl}</td><td class="num">${c==null?"&mdash;":c.toFixed(d)+suf}</td><td class="num"><strong>${o==null?"&mdash;":o.toFixed(d)+suf}</strong></td></tr>`;
+  return `
+    <div class="card">
+      <div class="toolbar">
+        <div class="field"><label>Sleeve</label><select id="soSleeve">${sleevesAvail.map(s=>`<option ${cfg.sleeve===s?"selected":""}>${s}</option>`).join("")}</select></div>
+        <div class="field"><label>Objective</label><select id="soObj">${SLEEVE_OBJECTIVES.map(([k,l])=>`<option value="${k}" ${cfg.objective===k?"selected":""}>${l}</option>`).join("")}</select></div>
+        <div class="field"><label>Max per fund %</label><input type="number" id="soCap" min="10" max="100" step="5" value="${cfg.cap}" style="width:70px"></div>
+        <div class="field"><label>Intra-sleeve corr</label><input type="number" id="soRho" min="0" max="1" step="0.05" value="${cfg.rho}" style="width:70px"></div>
+        <div class="spacer"></div>
+        <button class="primary sm" id="soSave">Save as new model</button>
+      </div>
+      <table><thead><tr><th>Fund</th><th class="num">3Y Ret</th><th class="num">3Y SD</th><th class="num">Yield</th><th class="num">Exp</th><th class="num">Current</th><th class="num">Optimized</th><th class="num">&Delta;</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      ${res && res.excluded.length ? `<div class="muted" style="font-size:12px;margin-top:6px">Excluded (missing ${metricFor(cfg.objective).join("/")}): ${res.excluded.join(", ")}</div>` : ""}
+      <div class="row" style="margin-top:14px">
+        <div class="card" style="flex:1;min-width:280px;margin-bottom:0"><h2>Sleeve Stats (weights within ${esc(cfg.sleeve)}, ${tot.toFixed(1)}% of model)</h2>
+          <table><thead><tr><th></th><th class="num">Current</th><th class="num">Optimized</th></tr></thead><tbody>
+            ${cmp("3Y Return (ann.)", stC.r, stO?.r, 2, "%")}
+            ${cmp("3Y Volatility", stC.vol, stO?.vol, 2, "%")}
+            ${cmp("3Y Sharpe (rf "+a.rf.toFixed(1)+"%)", stC.sharpe, stO?.sharpe)}
+            ${cmp("12-mo Yield", stC.yld, stO?.yld, 2, "%")}
+            ${cmp("Wtd Expense", stC.exp, stO?.exp, 2, "%")}
+          </tbody></table>
+        </div>
+      </div>
+      <div class="muted" style="font-size:11.5px;margin-top:10px">Based on trailing 3-yr Morningstar stats (as of ${esc(FUNDDATA.asof)}). Variance uses <strong>real pairwise correlations from calendar-year returns 2016&ndash;2025</strong> (Managed Investment Reports) where available; the correlation input (${cfg.rho}) is only the fallback for pairs with insufficient history. Annual-return correlations are small-sample estimates. Backward-looking, not a forecast.</div>
+    </div>`;
+}
+function bindSleeveOpt(m){
+  const cfg = getSleeveOptCfg(m);
+  const hook = (id, key, parse=v=>v)=>{ const el=document.getElementById(id); if(el) el.onchange=()=>{ cfg[key]=parse(el.value); save(); render(); }; };
+  hook("soSleeve","sleeve");
+  hook("soObj","objective");
+  hook("soCap","cap", v=>Math.max(10,Math.min(100,+v||100)));
+  hook("soRho","rho", v=>Math.max(0,Math.min(1,+v||0.85)));
+  const btn = document.getElementById("soSave");
+  if (btn) btn.onclick = ()=>{
+    const a = getAssum();
+    const funds = sleeveFunds(m, cfg.sleeve);
+    const tot = funds.reduce((acc,x)=>acc+(+x.h.targetPct||0),0);
+    const res = optimizeSleeve(funds, cfg.objective, cfg.cap, cfg.rho, a.rf);
+    if (!res || tot<=0) return;
+    const objLbl = (SLEEVE_OBJECTIVES.find(([k])=>k===cfg.objective)||[])[1] || cfg.objective;
+    const holdings = m.holdings.map(h=>{
+      const i = funds.findIndex(x=>x.h===h);
+      if (i<0) return {...h, currentPct:null};
+      const newT = +(res.w[i]*tot).toFixed(2);
+      return {...h, targetPct:newT, bandPct:+(newT*0.2).toFixed(2), currentPct:null};
+    });
+    const model = { id:uid(), name:`${m.name} (${cfg.sleeve} ${objLbl})`, benchmark:m.benchmark, holdings,
+                    createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+    state.models.push(model); save();
+    route = {view:"model", modelId:model.id, tab:"holdings"}; render();
+  };
+}
+
+/* ---------- Rebalance Simulator ---------- */
+function rebalHTML(m){
+  if (!m.holdings.length) return `<div class="card empty"><h3>No holdings</h3></div>`;
+  const hasCur = m.holdings.some(h=>h.currentPct!==null && h.currentPct!==undefined && h.currentPct!=="");
+  state.rebal = state.rebal || {};
+  const cfg = state.rebal[m.id] = state.rebal[m.id] || { value: 1000000, mode: "target" };
+  if (!hasCur) return `<div class="card empty"><h3>No current weights</h3>
+    <p>Enter current weights in <strong>Edit model</strong> (or refresh from custodian data when wired) to simulate rebalancing trades.</p></div>`;
+  let buys=0, sells=0;
+  const rows = m.holdings.filter(h=>(+h.targetPct||0)>0 || (h.currentPct||0)>0).map(h=>{
+    const curPct = (h.currentPct===null||h.currentPct===undefined||h.currentPct==="") ? 0 : +h.currentPct;
+    const cur$ = cfg.value*curPct/100, tgt$ = cfg.value*h.targetPct/100;
+    const drift = curPct - h.targetPct;
+    const band = +h.bandPct||0;
+    const breach = band>0 && Math.abs(drift)>band;
+    let trade$ = 0;
+    if (cfg.mode==="target") trade$ = tgt$ - cur$;
+    else if (breach) trade$ = (cfg.value*((drift>0? h.targetPct+band : h.targetPct-band))/100) - cur$;
+    if (trade$>0.005) buys+=trade$; if (trade$<-0.005) sells+=-trade$;
+    return `<tr>
+      <td><strong>${esc(h.ticker)}</strong> <span class="muted">${esc(h.name||"").slice(0,30)}</span></td>
+      <td class="num">${h.targetPct.toFixed(1)}%</td>
+      <td class="num">${curPct.toFixed(1)}%</td>
+      <td class="num ${breach?"drift-pos":""}">${drift>0?"+":""}${drift.toFixed(1)}%${breach?" &#9888;":""}</td>
+      <td class="num">${fmtUSD(cur$)}</td>
+      <td class="num">${fmtUSD(tgt$)}</td>
+      <td class="num" style="font-weight:600;color:${trade$>0.005?"var(--green)":trade$<-0.005?"var(--red)":"var(--muted)"}">${Math.abs(trade$)<0.01?"&mdash;":(trade$>0?"BUY ":"SELL ")+fmtUSD(Math.abs(trade$))}</td>
+    </tr>`;
+  }).join("");
+  return `
+    <div class="card">
+      <div class="toolbar">
+        <div class="field"><label>Portfolio Value</label><input type="number" id="rbVal" value="${cfg.value}" step="10000" style="width:140px"></div>
+        <div class="field"><label>Rebalance To</label><select id="rbMode">
+          <option value="target" ${cfg.mode==="target"?"selected":""}>Full target weights</option>
+          <option value="band" ${cfg.mode==="band"?"selected":""}>Band edge (breaches only)</option>
+        </select></div>
+        <div class="spacer"></div>
+        <span class="badge q-green">Buys ${fmtUSD(buys)}</span>
+        <span class="badge q-red">Sells ${fmtUSD(sells)}</span>
+        <span class="badge ${Math.abs(buys-sells)<1?"q-green":"q-yellow"}">Net ${fmtUSD(buys-sells)}</span>
+      </div>
+      <table><thead><tr><th>Holding</th><th class="num">Target</th><th class="num">Current</th><th class="num">Drift</th><th class="num">Current $</th><th class="num">Target $</th><th class="num">Trade</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <div class="muted" style="font-size:11.5px;margin-top:8px">Trade amounts ignore taxes and transaction costs &mdash; for tax-lot aware transition analysis, use the model-transition-analysis workflow with a Schwab cost basis file.</div>
+    </div>`;
+}
+function bindRebal(m){
+  const v = document.getElementById("rbVal"), md = document.getElementById("rbMode");
+  if (!v) return;
+  v.onchange = ()=>{ state.rebal[m.id].value = +v.value||0; save(); render(); };
+  md.onchange = ()=>{ state.rebal[m.id].mode = md.value; save(); render(); };
+}
+
+/* ---------- Assumptions editor (global) ---------- */
+function assumHTML(){
+  const a = getAssum();
+  const muRows = SLEEVES.map(s=>`<tr><td>${s}</td>
+    <td class="num"><input type="number" step="0.1" class="as-mu" data-s="${s}" value="${a.mu[s]}" style="width:70px"></td>
+    <td class="num"><input type="number" step="0.5" class="as-vol" data-s="${s}" value="${a.vol[s]}" style="width:70px"></td></tr>`).join("");
+  const corr = `<table style="font-size:12px"><thead><tr><th></th>${SLEEVES.map(s=>`<th class="num">${s.split(" ")[0]}</th>`).join("")}</tr></thead><tbody>
+    ${SLEEVES.map((si,i)=>`<tr><td style="font-weight:600">${si}</td>${SLEEVES.map((sj,j)=>
+      j<i ? `<td class="num muted">${a.corr[i][j].toFixed(2)}</td>` :
+      j===i ? `<td class="num muted">1.00</td>` :
+      `<td class="num"><input type="number" step="0.05" min="-1" max="1" class="as-corr" data-i="${i}" data-j="${j}" value="${a.corr[i][j]}" style="width:58px"></td>`).join("")}</tr>`).join("")}
+  </tbody></table>`;
+  return `
+    <div class="notice">These capital market assumptions drive Performance, What-If Lab and the efficient frontier for <strong>all models</strong>. Defaults are generic institutional-style estimates &mdash; review and set to CWP's own CMAs. Changes save automatically.</div>
+    <div class="row">
+      <div class="card" style="flex:0 0 320px"><h2>Return &amp; Risk (annual %)</h2>
+        <div class="hrow"><div class="field"><label>Risk-free rate %</label><input type="number" step="0.1" id="asRf" value="${a.rf}" style="width:80px"></div></div>
+        <table><thead><tr><th>Sleeve</th><th class="num">E[r] %</th><th class="num">Vol %</th></tr></thead><tbody>${muRows}</tbody></table>
+      </div>
+      <div class="card" style="flex:1;min-width:420px;overflow:auto"><h2>Correlations <span class="muted" style="font-weight:400">(edit upper triangle)</span></h2>${corr}
+        <div style="margin-top:10px"><button class="sm" id="asReset">Reset all to defaults</button></div>
+      </div>
+    </div>`;
+}
+function bindAssum(){
+  const a = getAssum();
+  const rf = document.getElementById("asRf"); if (!rf) return;
+  rf.onchange = ()=>{ a.rf = +rf.value||0; save(); render(); };
+  document.querySelectorAll(".as-mu").forEach(i=>i.onchange=()=>{ a.mu[i.dataset.s]=+i.value||0; save(); render(); });
+  document.querySelectorAll(".as-vol").forEach(i=>i.onchange=()=>{ a.vol[i.dataset.s]=Math.max(0,+i.value||0); save(); render(); });
+  document.querySelectorAll(".as-corr").forEach(inp=>inp.onchange=()=>{
+    const i=+inp.dataset.i, j=+inp.dataset.j, v=Math.max(-1,Math.min(1,+inp.value||0));
+    a.corr[i][j]=v; a.corr[j][i]=v; save(); render();
+  });
+  document.getElementById("asReset").onclick = (e)=>{
+    const b = e.target;
+    if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again to confirm reset"; return; }
+    state.assumptions = JSON.parse(JSON.stringify(DEFAULT_ASSUM)); save(); render();
+  };
+}
+
+function bindView(){
+  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=(e)=>{
+    if (e.target.dataset.edit) return;
+    route = {view:"model", modelId:el.dataset.open, tab:"alloc"}; render();
+  });
+  document.querySelectorAll("[data-edit]").forEach(el=>el.onclick=(e)=>{ e.stopPropagation(); openModelDialog(el.dataset.edit); });
+  document.querySelectorAll("[data-sub]").forEach(el=>el.onclick=()=>{ route.tab = el.dataset.sub; render(); });
+  if (route.view==="assum") { bindAssum(); return; }
+  const m = state.models.find(x=>x.id===route.modelId);
+  if (m && route.view==="model" && m.holdings.length) {
+    if (route.tab==="alloc") drawCharts(m);
+    else if (route.tab==="exposures") bindExposures(m);
+    else if (route.tab==="perf") bindPerf(m);
+    else if (route.tab==="whatif") bindWhatif(m);
+    else if (route.tab==="sleeveopt") bindSleeveOpt(m);
+    else if (route.tab==="rebal") bindRebal(m);
+  }
+}
+
+function drawCharts(m){
+  const mkDonut = (id, agg) => {
+    const el = document.getElementById(id); if (!el) return;
+    charts.push(new Chart(el, {
+      type:"doughnut",
+      data:{ labels:Object.keys(agg), datasets:[{ data:Object.values(agg), backgroundColor:PALETTE, borderWidth:1 }] },
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{position:"right"}, tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(1)}%`}} } }
+    }));
+  };
+  mkDonut("cAsset", aggBy(m,"assetClass"));
+  mkDonut("cGeo", aggBy(m,"geography"));
+  const el = document.getElementById("cDrift"); if (!el) return;
+  const labels = m.holdings.map(h=>h.ticker);
+  const ds = [{ label:"Target %", data:m.holdings.map(h=>+h.targetPct||0), backgroundColor:"#1f4e79" }];
+  if (m.holdings.some(h=>h.currentPct!==null&&h.currentPct!==undefined&&h.currentPct!==""))
+    ds.push({ label:"Current %", data:m.holdings.map(h=>h.currentPct===""||h.currentPct==null?null:+h.currentPct), backgroundColor:"#c9a227" });
+  charts.push(new Chart(el, {
+    type:"bar",
+    data:{ labels, datasets:ds },
+    options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{ x:{ ticks:{callback:v=>v+"%"} } },
+      plugins:{ tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.x?.toFixed(1)}%`}} } }
+  }));
+}
+
+/* ---------- Model editor ---------- */
+const dlg = document.getElementById("dlgModel");
+function holdingRow(h){
+  h = h || {ticker:"",name:"",assetClass:"",subClass:"",geography:"",targetPct:"",bandPct:"",currentPct:""};
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td><input class="f-ticker" style="width:70px;text-transform:uppercase" value="${esc(h.ticker)}"></td>
+    <td><input class="f-name" style="width:150px" value="${esc(h.name||"")}"></td>
+    <td><select class="f-ac"><option value=""></option>${ASSET_CLASSES.map(a=>`<option ${h.assetClass===a?"selected":""}>${a}</option>`).join("")}</select></td>
+    <td><input class="f-sc" style="width:100px" value="${esc(h.subClass||"")}" placeholder="Large Cap"></td>
+    <td><select class="f-geo"><option value=""></option>${GEOS.map(g=>`<option ${h.geography===g?"selected":""}>${g}</option>`).join("")}</select></td>
+    <td class="num"><input type="number" step="0.1" min="0" max="100" class="f-tgt" value="${h.targetPct}"></td>
+    <td class="num"><input type="number" step="0.5" min="0" max="50" class="f-band" value="${h.bandPct}"></td>
+    <td class="num"><input type="number" step="0.1" min="0" max="100" class="f-cur" value="${h.currentPct ?? ""}"></td>
+    <td><button class="sm danger f-del">&times;</button></td>`;
+  tr.querySelector(".f-del").onclick = ()=>{ tr.remove(); updateSum(); };
+  tr.querySelector(".f-tgt").oninput = updateSum;
+  return tr;
+}
+function updateSum(){
+  let s = 0;
+  document.querySelectorAll("#hBody .f-tgt").forEach(i=>s+=(+i.value||0));
+  const el = document.getElementById("sumLbl");
+  el.innerHTML = `Targets total: <strong style="color:${Math.abs(s-100)>0.5?"var(--red)":"var(--green)"}">${s.toFixed(1)}%</strong>`;
+}
+function openModelDialog(id){
+  editingId = id;
+  const m = id ? state.models.find(x=>x.id===id) : null;
+  document.getElementById("dlgTitle").textContent = m ? "Edit Model" : "New Model";
+  document.getElementById("mName").value = m?.name || "";
+  document.getElementById("mBench").value = m?.benchmark || "";
+  document.getElementById("dlgErr").textContent = "";
+  document.getElementById("btnDelModel").style.display = m ? "" : "none";
+  const body = document.getElementById("hBody");
+  body.innerHTML = "";
+  (m?.holdings?.length ? m.holdings : [null,null,null]).forEach(h=>body.appendChild(holdingRow(h)));
+  updateSum();
+  dlg.showModal();
+}
+document.getElementById("btnAddH").onclick = ()=>{ document.getElementById("hBody").appendChild(holdingRow(null)); };
+document.getElementById("btnCancel").onclick = ()=>dlg.close();
+document.getElementById("btnDelModel").onclick = (e)=>{
+  if (!editingId) return;
+  const b = e.target;
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again to confirm delete"; return; }
+  state.models = state.models.filter(m=>m.id!==editingId);
+  save(); dlg.close(); route = {view:"overview", modelId:null, tab:"alloc"}; render();
+};
+document.getElementById("btnSave").onclick = ()=>{
+  const name = document.getElementById("mName").value.trim();
+  if (!name) { document.getElementById("dlgErr").textContent = "Model name is required."; return; }
+  const holdings = [];
+  let err = "";
+  document.querySelectorAll("#hBody tr").forEach(tr=>{
+    const t = tr.querySelector(".f-ticker").value.trim().toUpperCase();
+    if (!t) return; // skip blank rows
+    if (!/^[A-Z0-9.\-]{1,8}$/.test(t)) err = `Invalid ticker format: ${t}`;
+    const cur = tr.querySelector(".f-cur").value;
+    holdings.push({
+      ticker:t,
+      name:tr.querySelector(".f-name").value.trim(),
+      assetClass:tr.querySelector(".f-ac").value,
+      subClass:tr.querySelector(".f-sc").value.trim(),
+      geography:tr.querySelector(".f-geo").value,
+      targetPct:+tr.querySelector(".f-tgt").value||0,
+      bandPct:+tr.querySelector(".f-band").value||0,
+      currentPct: cur==="" ? null : +cur,
+      starRating: null, expenseRatio: null, lastRefreshed: null
+    });
+  });
+  if (err) { document.getElementById("dlgErr").textContent = err; return; }
+  const prev = editingId ? state.models.find(x=>x.id===editingId) : null;
+  if (prev) {
+    // preserve any refreshed market data by ticker
+    holdings.forEach(h=>{
+      const old = prev.holdings.find(o=>o.ticker===h.ticker);
+      if (old) { h.starRating = old.starRating; h.expenseRatio = old.expenseRatio; h.lastRefreshed = old.lastRefreshed; if (!h.name && old.name) h.name = old.name; }
+    });
+    Object.assign(prev, { name, benchmark:document.getElementById("mBench").value.trim(), holdings, updatedAt:new Date().toISOString() });
+    route = {view:"model", modelId:prev.id, tab:route.tab||"alloc"};
+  } else {
+    const m = { id:uid(), name, benchmark:document.getElementById("mBench").value.trim(), holdings, createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+    state.models.push(m);
+    route = {view:"model", modelId:m.id, tab:"alloc"};
+  }
+  save(); dlg.close(); render();
+};
+
+/* ---------- Export / Import / Sample ---------- */
+document.getElementById("btnExport").onclick = ()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cwp-models-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+};
+document.getElementById("btnImport").onclick = ()=>document.getElementById("fileImport").click();
+document.getElementById("fileImport").onchange = (e)=>{
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try {
+      const s = JSON.parse(r.result);
+      if (!s || !Array.isArray(s.models)) throw new Error("bad format");
+      state = s; save(); route={view:"overview",modelId:null,tab:"alloc"}; render();
+    } catch(err){ alert("Could not import: not a valid dashboard export file."); }
+  };
+  r.readAsText(f);
+  e.target.value = "";
+};
+document.getElementById("btnNew").onclick = ()=>openModelDialog(null);
+
+function loadSample(){
+  state.models.push({
+    id:uid(), name:"Sample Growth 70/30", benchmark:"70% MSCI ACWI / 30% Agg",
+    createdAt:new Date().toISOString(), updatedAt:new Date().toISOString(),
+    holdings:[
+      {ticker:"VOO", name:"Vanguard S&P 500 ETF", assetClass:"Equity", subClass:"Large Cap", geography:"US", targetPct:35, bandPct:3, currentPct:37.2, starRating:null, expenseRatio:0.03, lastRefreshed:null},
+      {ticker:"VEA", name:"Vanguard FTSE Developed Mkts", assetClass:"Equity", subClass:"Intl Core", geography:"Intl Developed", targetPct:20, bandPct:3, currentPct:18.4, starRating:null, expenseRatio:0.05, lastRefreshed:null},
+      {ticker:"VWO", name:"Vanguard FTSE Emerging Mkts", assetClass:"Equity", subClass:"EM Core", geography:"Emerging", targetPct:10, bandPct:2, currentPct:9.1, starRating:null, expenseRatio:0.08, lastRefreshed:null},
+      {ticker:"VTEB", name:"Vanguard Tax-Exempt Bond", assetClass:"Fixed Income", subClass:"Muni", geography:"US", targetPct:20, bandPct:3, currentPct:21.0, starRating:null, expenseRatio:0.05, lastRefreshed:null},
+      {ticker:"BNDX", name:"Vanguard Total Intl Bond", assetClass:"Fixed Income", subClass:"Intl Bond", geography:"Global", targetPct:8, bandPct:2, currentPct:7.6, starRating:null, expenseRatio:0.07, lastRefreshed:null},
+      {ticker:"VMFXX", name:"Vanguard Federal MMF", assetClass:"Cash", subClass:"MMF", geography:"US", targetPct:7, bandPct:2, currentPct:6.7, starRating:null, expenseRatio:0.11, lastRefreshed:null}
+    ]
+  });
+  save(); route={view:"model", modelId:state.models[state.models.length-1].id, tab:"alloc"}; render();
+}
+window.loadSample = loadSample;
+window.openModelDialog = openModelDialog;
+
+render();
+</script>
+</body>
+</html>
